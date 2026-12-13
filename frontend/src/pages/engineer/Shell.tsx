@@ -94,9 +94,10 @@ export function Shell({ children, onLogout }: { children: ReactNode; onLogout: (
     let retry: number | undefined
     let debounce: number | undefined
     const connect = () => {
+      if (getSession()?.role !== 'engineer') return
       ws = new WebSocket(wsUrl('/ws/console'))
       ws.onopen = () => setLive(true)
-      ws.onclose = () => { setLive(false); retry = window.setTimeout(connect, 3000) }
+      ws.onclose = () => { setLive(false); if (getSession()?.role === 'engineer') retry = window.setTimeout(connect, 3000) }
       ws.onmessage = (ev) => {
         const m = JSON.parse(ev.data)
         if (m.type === 'ping' || m.type === 'job_progress') return

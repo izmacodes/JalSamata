@@ -29,6 +29,16 @@ export function setSession(s: Session | null) {
     localStorage.removeItem(SESSION_KEY)
     localStorage.removeItem(TOKEN_KEY)
   }
+  window.dispatchEvent(new Event(SESSION_EVENT))
+}
+
+/** Fired whenever the session is set or cleared (e.g. a rejected/expired token). */
+export const SESSION_EVENT = 'jalsamata:session'
+export function onSessionChange(cb: () => void): () => void {
+  const h = () => cb()
+  window.addEventListener(SESSION_EVENT, h)
+  window.addEventListener('storage', h)
+  return () => { window.removeEventListener(SESSION_EVENT, h); window.removeEventListener('storage', h) }
 }
 
 export async function api<T = unknown>(path: string, init: RequestInit & { json?: unknown; timeoutMs?: number } = {}): Promise<T> {

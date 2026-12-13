@@ -24,12 +24,34 @@ def _b(name: str, default: bool) -> bool:
     return os.getenv(f"JALSAMATA_{name}", str(default)).lower() in {"1", "true", "yes", "on"}
 
 
+def _jwt_secret() -> str:
+    """Use JALSAMATA_JWT_SECRET when set. Otherwise keep one random secret in a local,
+    git-ignored file so sign-ins survive a server restart (a fresh random secret on every
+    start would invalidate every token a browser still holds)."""
+    env = os.getenv("JALSAMATA_JWT_SECRET", "")
+    if env:
+        return env
+    path = DATA_DIR / ".jwt_secret"
+    try:
+        if path.exists():
+            s = path.read_text().strip()
+            if len(s) >= 32:
+                return s
+        path.parent.mkdir(parents=True, exist_ok=True)
+        s = secrets.token_urlsafe(48)
+        path.write_text(s)
+        path.chmod(0o600)
+        return s
+    except OSError:
+        return secrets.token_urlsafe(48)
+
+
 @dataclass
 class Settings:
     # --- runtime -----------------------------------------------------------
     database_url: str = os.getenv("JALSAMATA_DATABASE_URL", f"sqlite:///{DATA_DIR / 'jalsamata.db'}")
     demo_mode: bool = _b("DEMO_MODE", True)
-    jwt_secret: str = os.getenv("JALSAMATA_JWT_SECRET", "") or secrets.token_urlsafe(48)
+    jwt_secret: str = field(default_factory=_jwt_secret)
     jwt_ttl_minutes: int = _i("JWT_TTL_MINUTES", 12 * 60)
     identity_salt: str = os.getenv("JALSAMATA_IDENTITY_SALT", "jalsamata-demo-salt-change-me")
     webhook_secret: str = os.getenv("JALSAMATA_WEBHOOK_SECRET", "demo-webhook-secret")
