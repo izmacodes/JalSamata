@@ -61,6 +61,22 @@ def complete(step_id: int, body: CompleteIn, s: Session = Depends(get_session),
         dup = s.exec(select(RouteStep).where(RouteStep.client_op_id == body.client_op_id)).first()
         if dup is not None:
             return {"id": dup.id, "status": dup.status, "duplicate": True}
+    # An offline-queued operation may arrive after a re-plan superseded its route.
+    # Field reality wins: apply it to the same event (valve + open/close) in the live plan.
+    from ..models import Schedule, ScheduleEvent
+    sched = s.get(Schedule, route.schedule_id)
+    if sched.status != "active":
+        old_ev = s.get(ScheduleEvent, step.event_id)
+        live = sv.active_schedule(s, sched.network_id, sched.service_date)
+        if live is not None:
+            ev = s.exec(select(ScheduleEvent).where(ScheduleEvent.schedule_id == live.id,
+                                                    ScheduleEvent.event_key == old_ev.event_key)).first()
+            if ev is not None:
+                live_step = s.exec(select(RouteStep).where(RouteStep.event_id == ev.id)).first()
+                if live_step is not None:
+                    out = sv.complete_step(s, live_step, body.status, body.reason, body.client_op_id,
+                                           body.completed_at, p.sub)
+                    return out | {"remapped_from_step": step_id}
     return sv.complete_step(s, step, body.status, body.reason, body.client_op_id, body.completed_at, p.sub)
 
 

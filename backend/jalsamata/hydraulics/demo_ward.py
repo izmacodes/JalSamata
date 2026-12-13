@@ -107,7 +107,7 @@ def build(out_dir: Path = DATA_DIR, seed: int = 7) -> tuple[Path, Path]:
         for r in range(2):
             for c in range(4):
                 nid = f"{zid}{r * 4 + c + 1}"
-                nx = rx + (c - 1.5) * 130
+                nx = rx + (c - 1.5) * 90  # display spacing; pipe lengths are set explicitly below
                 ny = ry + side * (110 + r * 120)
                 elev = zbase + 0.6 * c + 1.2 * r + rng.uniform(-0.4, 0.4)
                 wn.add_junction(nid, elevation=round(elev, 2), coordinates=local_to_lonlat(nx, ny))

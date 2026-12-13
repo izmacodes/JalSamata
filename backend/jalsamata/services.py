@@ -375,7 +375,11 @@ def report_counts(s: Session, street_code: str, date: str) -> dict:
 # ---------------------------------------------------------------- jobs
 
 
-def job_optimize(network_id: int, actor: str, sim_budget: int | None, base_schedule_id: int | None):
+def job_optimize(network_id: int, actor: str, sim_budget: int | None, base_schedule_id: int | None,
+                 method: str = "heuristic"):
+    if method == "bayesian":
+        return _job_optimize_bo(network_id, actor, sim_budget)
+
     def run(progress):
         with Session(engine) as s:
             model = worker_model(s, network_id)
@@ -399,6 +403,47 @@ def job_optimize(network_id: int, actor: str, sim_budget: int | None, base_sched
             return {"schedule_id": sch.id, "metrics": out["metrics"], "baseline_metrics": out["baseline_metrics"],
                     "elapsed_s": out["elapsed_s"], "n_simulations": out["n_simulations"],
                     "converged": out["converged"]}
+    return run
+
+
+def _job_optimize_bo(network_id: int, actor: str, sim_budget: int | None):
+    """Opt-in: Bayesian optimization (GP-EI) on the shared harness. Outperformed the
+    live heuristic on the synthetic demo ward at equal budget (docs/results)."""
+    def run(progress):
+        import time as _t
+        from .optimizer.benchmarks import Harness, bayesian_optimization
+        with Session(engine) as s:
+            model = worker_model(s, network_id)
+            base = manual_schedule(s, network_id)
+            n_ops = len(list(s.exec(select(Valveman).where(Valveman.network_id == network_id)))) or 1
+            mult = multipliers(s, network_id)
+            h = Harness(model, n_operators=n_ops, budget=sim_budget or settings.optimizer_sim_budget,
+                        multipliers=mult, disruptions=sim_disruptions(s, network_id))
+            orig = h._log
+
+            def log(f):
+                orig(f)
+                if h.n % 10 == 0:
+                    progress({"label": f"BO eval {h.n}", "objective": round(h.trace[-1], 5), "sims": h.n,
+                              "jain_w": 0, "mean_s": 0, "min_s": 0})
+            h._log = log
+            t0 = _t.perf_counter()
+            bayesian_optimization(h, seed=0)
+            f, sched, res = h.best
+            if sched is None:
+                raise ValueError("Bayesian optimization found no route-feasible schedule")
+            base_res = model.simulate(windows_of(base), mult, sim_disruptions(s, network_id))
+            mt = result_metrics(res)
+            out = create_schedule(s, network_id, [w.as_dict() for w in sched], "optimized",
+                                  "bayesian-optimization (GP-EI)", mt, actor, parent_id=base.id,
+                                  detail={"objective": round(float(f), 5), "n_simulations": h.n,
+                                          "elapsed_s": round(_t.perf_counter() - t0, 2),
+                                          "baseline_metrics": result_metrics(base_res), "multipliers": mult})
+            audit(s, actor, "schedule.optimize", schedule_id=out.id, method="bayesian", sims=h.n)
+            s.commit()
+            return {"schedule_id": out.id, "metrics": mt, "baseline_metrics": result_metrics(base_res),
+                    "elapsed_s": round(_t.perf_counter() - t0, 2), "n_simulations": h.n, "converged": False,
+                    "method": "bayesian-optimization (GP-EI)"}
     return run
 
 

@@ -163,3 +163,33 @@ def test_demo_endpoints_disabled_outside_demo_mode(client):
         assert client.post("/api/demo/reset", headers=H).status_code == 404
     finally:
         settings.demo_mode = True
+
+
+def test_offline_op_after_replan_is_remapped(client):
+    H = _login(client)
+    client.post("/api/demo/reset", headers=H)
+    vm = _login(client, "vm1", "1111")
+    H = _login(client)
+    old = client.get("/api/valveman/1/route", headers=vm).json()
+    step = old["steps"][-1]  # a late step, still pending after the re-plan
+    client.post("/api/demo/clock", json={"now_min": 300}, headers=H)
+    d = client.post("/api/disruptions", json={"network_id": 1, "kind": "source_shortfall", "factor": 0.7},
+                    headers=H).json()
+    assert _wait(client, H, d["job_id"])["status"] == "done"
+    r = client.post(f"/api/route-steps/{step['id']}/complete",
+                    json={"status": "done", "client_op_id": "queued-before-replan"}, headers=vm).json()
+    st = client.get("/api/networks/1/state", headers=H).json()
+    ev = [e for e in st["events"] if e["key"] == step["event_key"]]
+    assert ev, "late event should survive a source-shortfall re-plan"
+    assert r.get("remapped_from_step") == step["id"]
+    assert ev[0]["status"] == "done"
+
+
+def test_bayesian_option_beats_baseline(client):
+    H = _login(client)
+    client.post("/api/demo/reset", headers=H)
+    j = _wait(client, H, client.post("/api/schedules/optimize", json={"network_id": 1, "method": "bayesian"},
+                                     headers=H).json()["job_id"])
+    assert j["status"] == "done", j["error"]
+    assert j["result"]["metrics"]["jain_w"] > j["result"]["baseline_metrics"]["jain_w"]
+    assert j["result"]["elapsed_s"] < 60

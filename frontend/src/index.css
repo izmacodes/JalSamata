@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* JalSamata design tokens — light, operational, water-first.
+   Red is reserved for dry nodes / critical states only. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari",
+    "Noto Sans Kannada", "Noto Sans Tamil", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-ink: #0f2a43;          /* primary text, brand navy */
+  --color-ink-2: #3d5368;        /* secondary text */
+  --color-ink-3: #6b7f92;        /* tertiary / axis */
+  --color-line: #e3e9ef;         /* hairlines */
+  --color-canvas: #f4f7fa;       /* app background */
+  --color-surface: #ffffff;
+
+  --color-water-50: #eef6fe;
+  --color-water-100: #dcecfb;
+  --color-water-300: #8cc2f2;
+  --color-water-500: #2f86d6;
+  --color-water-700: #1f5f9e;
+
+  --color-ok-50: #ecf8f1;
+  --color-ok-100: #d6f0e1;
+  --color-ok-500: #23935e;
+  --color-ok-700: #17693f;
+
+  --color-warn-50: #fdf5e7;
+  --color-warn-500: #c98112;
+  --color-warn-700: #8a5600;
+
+  --color-dry-50: #fdeeed;
+  --color-dry-500: #cf3a32;
+  --color-dry-700: #9b231d;
+
+  --color-manual: #b5651d;       /* chart series: manual baseline (validated pair) */
+  --color-plan: #1f6fc5;         /* chart series: JalSamata plan */
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--color-water-500); outline-offset: 2px; border-radius: 6px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+@utility panel { @apply bg-surface border border-line rounded-xl; }
+@utility label { @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-ink text-white hover:bg-[#1a3d5e]; }
+@utility btn-water { @apply btn bg-water-500 text-white hover:bg-water-700; }
+@utility btn-ghost { @apply btn bg-white text-ink border border-line hover:bg-canvas; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold; }
+
+.maplibregl-ctrl-attrib { font-size: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

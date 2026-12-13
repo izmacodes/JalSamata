@@ -144,14 +144,18 @@ class OptimizeIn(BaseModel):
     network_id: int
     base_schedule_id: Optional[int] = None
     sim_budget: Optional[int] = Field(default=None, ge=10, le=2000)
+    method: Literal["heuristic", "bayesian"] = "heuristic"
 
 
 @router.post("/schedules/optimize", tags=["schedules"], status_code=202)
 def optimize(body: OptimizeIn, s: Session = Depends(get_session), p: Principal = Depends(require_engineer)):
     if s.get(Network, body.network_id) is None:
         raise HTTPException(404, "network not found")
+    if body.method == "bayesian" and sv.sim_disruptions(s, body.network_id):
+        raise HTTPException(409, "Bayesian optimization does not support re-planning around disruptions; "
+                                 "use the heuristic")
     jid = submit_job("optimize", p.sub, sv.job_optimize(body.network_id, p.sub, body.sim_budget,
-                                                        body.base_schedule_id))
+                                                        body.base_schedule_id, body.method))
     return {"job_id": jid}
 
 

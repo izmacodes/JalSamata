@@ -1,0 +1,345 @@
+{
+  "budget": 160,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "manual_baseline": {
+    "jain_w": 0.7368,
+    "mean_s": 0.5911,
+    "min_s": 0.0293,
+    "objective": -0.5059,
+    "dry_nodes": 6,
+    "nodes": 64,
+    "zone_s": {
+      "A": 0.95,
+      "B": 0.9644,
+      "C": 0.7969,
+      "D": 0.7379,
+      "E": 0.5673,
+      "F": 0.3527,
+      "G": 0.1372,
+      "H": 0.2647
+    },
+    "min_zone_s": 0.1372,
+    "required_l": 2393145.0,
+    "delivered_l": 1414631.4,
+    "deficit_l": 978513.6
+  },
+  "runs": [
+    {
+      "method": "physics-heuristic+local-search",
+      "seed": 0,
+      "objective": 0.23981,
+      "metrics": {
+        "jain_w": 0.9063,
+        "mean_s": 0.7717,
+        "min_s": 0.2702,
+        "objective": 0.2398,
+        "dry_nodes": 0,
+        "nodes": 64,
+        "zone_s": {
+          "A": 0.9403,
+          "B": 0.9989,
+          "C": 0.9052,
+          "D": 0.8177,
+          "E": 0.6866,
+          "F": 0.6241,
+          "G": 0.6104,
+          "H": 0.6138
+        },
+        "min_zone_s": 0.6104,
+        "required_l": 2393145.0,
+        "delivered_l": 1846732.2,
+        "deficit_l": 546412.8
+      },
+      "sims": 160,
+      "elapsed_s": 11.74
+    },
+    {
+      "method": "bayesian-optimization (GP-EI)",
+      "seed": 0,
+      "objective": 0.52648,
+      "metrics": {
+        "jain_w": 0.9292,
+        "mean_s": 0.7912,
+        "min_s": 0.3956,
+        "objective": 0.5265,
+        "dry_nodes": 0,
+        "nodes": 64,
+        "zone_s": {
+          "A": 1.0,
+          "B": 0.6106,
+          "C": 0.8262,
+          "D": 0.7864,
+          "E": 0.7432,
+          "F": 0.7485,
+          "G": 0.8474,
+          "H": 0.7625
+        },
+        "min_zone_s": 0.6106,
+        "required_l": 2393145.0,
+        "delivered_l": 1893540.3,
+        "deficit_l": 499604.7
+      },
+      "sims": 160,
+      "elapsed_s": 14.56,
+      "infeasible_frac": 0.0
+    },
+    {
+      "method": "nsga-ii (J_w, mean S)",
+      "seed": 0,
+      "objective": 0.16926,
+      "metrics": {
+        "jain_w": 0.8957,
+        "mean_s": 0.7718,
+        "min_s": 0.239,
+        "objective": 0.1693,
+        "dry_nodes": 0,
+        "nodes": 64,
+        "zone_s": {
+          "A": 1.0,
+          "B": 0.9763,
+          "C": 0.8812,
+          "D": 0.7885,
+          "E": 0.423,
+          "F": 0.679,
+          "G": 0.8183,
+          "H": 0.6303
+        },
+        "min_zone_s": 0.423,
+        "required_l": 2393145.0,
+        "delivered_l": 1846944.3,
+        "deficit_l": 546200.7
+      },
+      "sims": 160,
+      "elapsed_s": 10.49,
+      "infeasible_frac": 0.0,
+      "pareto_front": [
+        {
+          "jain_w": 0.8945,
+          "mean_s": 0.7747
+        },
+        {
+          "jain_w": 0.8943,
+          "mean_s": 0.7896
+        },
+        {
+          "jain_w": 0.8971,
+          "mean_s": 0.7732
+        },
+        {
+          "jain_w": 0.9,
+          "mean_s": 0.7605
+        },
+        {
+          "jain_w": 0.8941,
+          "mean_s": 0.7901
+        },
+        {
+          "jain_w": 0.8951,
+          "mean_s": 0.7739
+        }
+      ]
+    },
+    {
+      "method": "physics-heuristic+local-search",
+      "seed": 1,
+      "objective": 0.218,
+      "metrics": {
+        "jain_w": 0.9033,
+        "mean_s": 0.7598,
+        "min_s": 0.2658,
+        "objective": 0.218,
+        "dry_nodes": 0,
+        "nodes": 64,
+        "zone_s": {
+          "A": 0.9545,
+          "B": 1.0,
+          "C": 0.8452,
+          "D": 0.7927,
+          "E": 0.6899,
+          "F": 0.6185,
+          "G": 0.5895,
+          "H": 0.62
+        },
+        "min_zone_s": 0.5895,
+        "required_l": 2393145.0,
+        "delivered_l": 1818384.8,
+        "deficit_l": 574760.2
+      },
+      "sims": 160,
+      "elapsed_s": 10.49
+    },
+    {
+      "method": "bayesian-optimization (GP-EI)",
+      "seed": 1,
+      "objective": 0.5176,
+      "metrics": {
+        "jain_w": 0.9311,
+        "mean_s": 0.7832,
+        "min_s": 0.3942,
+        "objective": 0.5176,
+        "dry_nodes": 0,
+        "nodes": 64,
+        "zone_s": {
+          "A": 0.6308,
+          "B": 0.9934,
+          "C": 0.8366,
+          "D": 0.6944,
+          "E": 0.7328,
+          "F": 0.7477,
+          "G": 0.8569,
+          "H": 0.7777
+        },
+        "min_zone_s": 0.6308,
+        "required_l": 2393145.0,
+        "delivered_l": 1874290.7,
+        "deficit_l": 518854.3
+      },
+      "sims": 160,
+      "elapsed_s": 13.83,
+      "infeasible_frac": 0.0
+    },
+    {
+      "method": "nsga-ii (J_w, mean S)",
+      "seed": 1,
+      "objective": 0.13546,
+      "metrics": {
+        "jain_w": 0.9019,
+        "mean_s": 0.7437,
+        "min_s": 0.2324,
+        "objective": 0.1355,
+        "dry_nodes": 0,
+        "nodes": 64,
+        "zone_s": {
+          "A": 0.6743,
+          "B": 0.6899,
+          "C": 0.9693,
+          "D": 0.8839,
+          "E": 0.4215,
+          "F": 0.6679,
+          "G": 0.7315,
+          "H": 0.9125
+        },
+        "min_zone_s": 0.4215,
+        "required_l": 2393145.0,
+        "delivered_l": 1779848.3,
+        "deficit_l": 613296.7
+      },
+      "sims": 160,
+      "elapsed_s": 10.4,
+      "infeasible_frac": 0.0,
+      "pareto_front": [
+        {
+          "jain_w": 0.9117,
+          "mean_s": 0.7646
+        },
+        {
+          "jain_w": 0.9104,
+          "mean_s": 0.7845
+        },
+        {
+          "jain_w": 0.9184,
+          "mean_s": 0.7622
+        }
+      ]
+    },
+    {
+      "method": "physics-heuristic+local-search",
+      "seed": 2,
+      "objective": 0.20665,
+      "metrics": {
+        "jain_w": 0.9041,
+        "mean_s": 0.7693,
+        "min_s": 0.2556,
+        "objective": 0.2067,
+        "dry_nodes": 0,
+        "nodes": 64,
+        "zone_s": {
+          "A": 0.9543,
+          "B": 0.9985,
+          "C": 0.9001,
+          "D": 0.825,
+          "E": 0.7224,
+          "F": 0.6027,
+          "G": 0.6116,
+          "H": 0.5619
+        },
+        "min_zone_s": 0.5619,
+        "required_l": 2393145.0,
+        "delivered_l": 1841151.6,
+        "deficit_l": 551993.4
+      },
+      "sims": 160,
+      "elapsed_s": 10.43
+    },
+    {
+      "method": "bayesian-optimization (GP-EI)",
+      "seed": 2,
+      "objective": 0.61089,
+      "metrics": {
+        "jain_w": 0.9416,
+        "mean_s": 0.7995,
+        "min_s": 0.429,
+        "objective": 0.6109,
+        "dry_nodes": 0,
+        "nodes": 64,
+        "zone_s": {
+          "A": 0.6032,
+          "B": 0.9027,
+          "C": 0.8442,
+          "D": 0.849,
+          "E": 0.7734,
+          "F": 0.7653,
+          "G": 0.8433,
+          "H": 0.8122
+        },
+        "min_zone_s": 0.6032,
+        "required_l": 2393145.0,
+        "delivered_l": 1913329.0,
+        "deficit_l": 479816.0
+      },
+      "sims": 160,
+      "elapsed_s": 13.99,
+      "infeasible_frac": 0.0
+    },
+    {
+      "method": "nsga-ii (J_w, mean S)",
+      "seed": 2,
+      "objective": 0.11276,
+      "metrics": {
+        "jain_w": 0.9143,
+        "mean_s": 0.7683,
+        "min_s": 0.2051,
+        "objective": 0.1128,
+        "dry_nodes": 0,
+        "nodes": 64,
+        "zone_s": {
+          "A": 0.8745,
+          "B": 0.7581,
+          "C": 0.6965,
+          "D": 0.9778,
+          "E": 0.8189,
+          "F": 0.8075,
+          "G": 0.5258,
+          "H": 0.6976
+        },
+        "min_zone_s": 0.5258,
+        "required_l": 2393145.0,
+        "delivered_l": 1838740.9,
+        "deficit_l": 554404.1
+      },
+      "sims": 160,
+      "elapsed_s": 10.28,
+      "infeasible_frac": 0.0,
+      "pareto_front": [
+        {
+          "jain_w": 0.9185,
+          "mean_s": 0.801
+        }
+      ]
+    }
+  ]
+}
