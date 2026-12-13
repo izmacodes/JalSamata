@@ -1,0 +1,675 @@
+{
+  "name": "Demo Ward 7 (synthetic)",
+  "synthetic": true,
+  "coord_system": "lonlat",
+  "source": {
+    "link": "SRC",
+    "capacity_lps": 125.0,
+    "window_min": [
+      300,
+      660
+    ]
+  },
+  "zones": {
+    "A": {
+      "name": "Gandhi Nagar",
+      "valve": "V_A",
+      "root": "A0",
+      "nodes": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8"
+      ]
+    },
+    "B": {
+      "name": "Ashok Colony",
+      "valve": "V_B",
+      "root": "B0",
+      "nodes": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8"
+      ]
+    },
+    "C": {
+      "name": "Nehru Street",
+      "valve": "V_C",
+      "root": "C0",
+      "nodes": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ]
+    },
+    "D": {
+      "name": "Temple Road",
+      "valve": "V_D",
+      "root": "D0",
+      "nodes": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8"
+      ]
+    },
+    "E": {
+      "name": "Market Lane",
+      "valve": "V_E",
+      "root": "E0",
+      "nodes": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ]
+    },
+    "F": {
+      "name": "Weavers Colony",
+      "valve": "V_F",
+      "root": "F0",
+      "nodes": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ]
+    },
+    "G": {
+      "name": "Hill View Layout",
+      "valve": "V_G",
+      "root": "G0",
+      "nodes": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8"
+      ]
+    },
+    "H": {
+      "name": "Tank Bund Road",
+      "valve": "V_H",
+      "root": "H0",
+      "nodes": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7",
+        "H8"
+      ]
+    }
+  },
+  "nodes": {
+    "A1": {
+      "zone": "A",
+      "population": 218,
+      "street_code": "a1",
+      "street_name": "Gandhi Nagar Cross 1",
+      "required_l": 29430.0
+    },
+    "A2": {
+      "zone": "A",
+      "population": 192,
+      "street_code": "a2",
+      "street_name": "Gandhi Nagar Cross 2",
+      "required_l": 25920.0
+    },
+    "A3": {
+      "zone": "A",
+      "population": 317,
+      "street_code": "a3",
+      "street_name": "Gandhi Nagar Cross 3",
+      "required_l": 42795.0
+    },
+    "A4": {
+      "zone": "A",
+      "population": 329,
+      "street_code": "a4",
+      "street_name": "Gandhi Nagar Cross 4",
+      "required_l": 44415.0
+    },
+    "A5": {
+      "zone": "A",
+      "population": 309,
+      "street_code": "a5",
+      "street_name": "Gandhi Nagar Cross 5",
+      "required_l": 41715.0
+    },
+    "A6": {
+      "zone": "A",
+      "population": 202,
+      "street_code": "a6",
+      "street_name": "Gandhi Nagar Cross 6",
+      "required_l": 27270.0
+    },
+    "A7": {
+      "zone": "A",
+      "population": 197,
+      "street_code": "a7",
+      "street_name": "Gandhi Nagar Cross 7",
+      "required_l": 26595.0
+    },
+    "A8": {
+      "zone": "A",
+      "population": 321,
+      "street_code": "a8",
+      "street_name": "Gandhi Nagar Cross 8",
+      "required_l": 43335.0
+    },
+    "B1": {
+      "zone": "B",
+      "population": 324,
+      "street_code": "b1",
+      "street_name": "Ashok Colony Cross 1",
+      "required_l": 43740.0
+    },
+    "B2": {
+      "zone": "B",
+      "population": 237,
+      "street_code": "b2",
+      "street_name": "Ashok Colony Cross 2",
+      "required_l": 31995.0
+    },
+    "B3": {
+      "zone": "B",
+      "population": 329,
+      "street_code": "b3",
+      "street_name": "Ashok Colony Cross 3",
+      "required_l": 44415.0
+    },
+    "B4": {
+      "zone": "B",
+      "population": 327,
+      "street_code": "b4",
+      "street_name": "Ashok Colony Cross 4",
+      "required_l": 44145.0
+    },
+    "B5": {
+      "zone": "B",
+      "population": 192,
+      "street_code": "b5",
+      "street_name": "Ashok Colony Cross 5",
+      "required_l": 25920.0
+    },
+    "B6": {
+      "zone": "B",
+      "population": 191,
+      "street_code": "b6",
+      "street_name": "Ashok Colony Cross 6",
+      "required_l": 25785.0
+    },
+    "B7": {
+      "zone": "B",
+      "population": 214,
+      "street_code": "b7",
+      "street_name": "Ashok Colony Cross 7",
+      "required_l": 28890.0
+    },
+    "B8": {
+      "zone": "B",
+      "population": 216,
+      "street_code": "b8",
+      "street_name": "Ashok Colony Cross 8",
+      "required_l": 29160.0
+    },
+    "C1": {
+      "zone": "C",
+      "population": 326,
+      "street_code": "c1",
+      "street_name": "Nehru Street Cross 1",
+      "required_l": 44010.0
+    },
+    "C2": {
+      "zone": "C",
+      "population": 354,
+      "street_code": "c2",
+      "street_name": "Nehru Street Cross 2",
+      "required_l": 47790.0
+    },
+    "C3": {
+      "zone": "C",
+      "population": 328,
+      "street_code": "c3",
+      "street_name": "Nehru Street Cross 3",
+      "required_l": 44280.0
+    },
+    "C4": {
+      "zone": "C",
+      "population": 228,
+      "street_code": "c4",
+      "street_name": "Nehru Street Cross 4",
+      "required_l": 30780.0
+    },
+    "C5": {
+      "zone": "C",
+      "population": 320,
+      "street_code": "c5",
+      "street_name": "Nehru Street Cross 5",
+      "required_l": 43200.0
+    },
+    "C6": {
+      "zone": "C",
+      "population": 324,
+      "street_code": "c6",
+      "street_name": "Nehru Street Cross 6",
+      "required_l": 43740.0
+    },
+    "C7": {
+      "zone": "C",
+      "population": 232,
+      "street_code": "c7",
+      "street_name": "Nehru Street Cross 7",
+      "required_l": 31320.0
+    },
+    "C8": {
+      "zone": "C",
+      "population": 316,
+      "street_code": "c8",
+      "street_name": "Nehru Street Cross 8",
+      "required_l": 42660.0
+    },
+    "D1": {
+      "zone": "D",
+      "population": 260,
+      "street_code": "d1",
+      "street_name": "Temple Road Cross 1",
+      "required_l": 35100.0
+    },
+    "D2": {
+      "zone": "D",
+      "population": 296,
+      "street_code": "d2",
+      "street_name": "Temple Road Cross 2",
+      "required_l": 39960.0
+    },
+    "D3": {
+      "zone": "D",
+      "population": 243,
+      "street_code": "d3",
+      "street_name": "Temple Road Cross 3",
+      "required_l": 32805.0
+    },
+    "D4": {
+      "zone": "D",
+      "population": 358,
+      "street_code": "d4",
+      "street_name": "Temple Road Cross 4",
+      "required_l": 48330.0
+    },
+    "D5": {
+      "zone": "D",
+      "population": 200,
+      "street_code": "d5",
+      "street_name": "Temple Road Cross 5",
+      "required_l": 27000.0
+    },
+    "D6": {
+      "zone": "D",
+      "population": 314,
+      "street_code": "d6",
+      "street_name": "Temple Road Cross 6",
+      "required_l": 42390.0
+    },
+    "D7": {
+      "zone": "D",
+      "population": 267,
+      "street_code": "d7",
+      "street_name": "Temple Road Cross 7",
+      "required_l": 36045.0
+    },
+    "D8": {
+      "zone": "D",
+      "population": 253,
+      "street_code": "d8",
+      "street_name": "Temple Road Cross 8",
+      "required_l": 34155.0
+    },
+    "E1": {
+      "zone": "E",
+      "population": 198,
+      "street_code": "e1",
+      "street_name": "Market Lane Cross 1",
+      "required_l": 26730.0
+    },
+    "E2": {
+      "zone": "E",
+      "population": 287,
+      "street_code": "e2",
+      "street_name": "Market Lane Cross 2",
+      "required_l": 38745.0
+    },
+    "E3": {
+      "zone": "E",
+      "population": 267,
+      "street_code": "e3",
+      "street_name": "Market Lane Cross 3",
+      "required_l": 36045.0
+    },
+    "E4": {
+      "zone": "E",
+      "population": 305,
+      "street_code": "e4",
+      "street_name": "Market Lane Cross 4",
+      "required_l": 41175.0
+    },
+    "E5": {
+      "zone": "E",
+      "population": 351,
+      "street_code": "e5",
+      "street_name": "Market Lane Cross 5",
+      "required_l": 47385.0
+    },
+    "E6": {
+      "zone": "E",
+      "population": 322,
+      "street_code": "e6",
+      "street_name": "Market Lane Cross 6",
+      "required_l": 43470.0
+    },
+    "E7": {
+      "zone": "E",
+      "population": 260,
+      "street_code": "e7",
+      "street_name": "Market Lane Cross 7",
+      "required_l": 35100.0
+    },
+    "E8": {
+      "zone": "E",
+      "population": 269,
+      "street_code": "e8",
+      "street_name": "Market Lane Cross 8",
+      "required_l": 36315.0
+    },
+    "F1": {
+      "zone": "F",
+      "population": 328,
+      "street_code": "f1",
+      "street_name": "Weavers Colony Cross 1",
+      "required_l": 44280.0
+    },
+    "F2": {
+      "zone": "F",
+      "population": 197,
+      "street_code": "f2",
+      "street_name": "Weavers Colony Cross 2",
+      "required_l": 26595.0
+    },
+    "F3": {
+      "zone": "F",
+      "population": 249,
+      "street_code": "f3",
+      "street_name": "Weavers Colony Cross 3",
+      "required_l": 33615.0
+    },
+    "F4": {
+      "zone": "F",
+      "population": 350,
+      "street_code": "f4",
+      "street_name": "Weavers Colony Cross 4",
+      "required_l": 47250.0
+    },
+    "F5": {
+      "zone": "F",
+      "population": 367,
+      "street_code": "f5",
+      "street_name": "Weavers Colony Cross 5",
+      "required_l": 49545.0
+    },
+    "F6": {
+      "zone": "F",
+      "population": 345,
+      "street_code": "f6",
+      "street_name": "Weavers Colony Cross 6",
+      "required_l": 46575.0
+    },
+    "F7": {
+      "zone": "F",
+      "population": 354,
+      "street_code": "f7",
+      "street_name": "Weavers Colony Cross 7",
+      "required_l": 47790.0
+    },
+    "F8": {
+      "zone": "F",
+      "population": 252,
+      "street_code": "f8",
+      "street_name": "Weavers Colony Cross 8",
+      "required_l": 34020.0
+    },
+    "G1": {
+      "zone": "G",
+      "population": 351,
+      "street_code": "g1",
+      "street_name": "Hill View Layout Cross 1",
+      "required_l": 47385.0
+    },
+    "G2": {
+      "zone": "G",
+      "population": 298,
+      "street_code": "g2",
+      "street_name": "Hill View Layout Cross 2",
+      "required_l": 40230.0
+    },
+    "G3": {
+      "zone": "G",
+      "population": 336,
+      "street_code": "g3",
+      "street_name": "Hill View Layout Cross 3",
+      "required_l": 45360.0
+    },
+    "G4": {
+      "zone": "G",
+      "population": 195,
+      "street_code": "g4",
+      "street_name": "Hill View Layout Cross 4",
+      "required_l": 26325.0
+    },
+    "G5": {
+      "zone": "G",
+      "population": 253,
+      "street_code": "g5",
+      "street_name": "Hill View Layout Cross 5",
+      "required_l": 34155.0
+    },
+    "G6": {
+      "zone": "G",
+      "population": 243,
+      "street_code": "g6",
+      "street_name": "Hill View Layout Cross 6",
+      "required_l": 32805.0
+    },
+    "G7": {
+      "zone": "G",
+      "population": 307,
+      "street_code": "g7",
+      "street_name": "Hill View Layout Cross 7",
+      "required_l": 41445.0
+    },
+    "G8": {
+      "zone": "G",
+      "population": 294,
+      "street_code": "g8",
+      "street_name": "Hill View Layout Cross 8",
+      "required_l": 39690.0
+    },
+    "H1": {
+      "zone": "H",
+      "population": 251,
+      "street_code": "h1",
+      "street_name": "Tank Bund Road Cross 1",
+      "required_l": 33885.0
+    },
+    "H2": {
+      "zone": "H",
+      "population": 290,
+      "street_code": "h2",
+      "street_name": "Tank Bund Road Cross 2",
+      "required_l": 39150.0
+    },
+    "H3": {
+      "zone": "H",
+      "population": 251,
+      "street_code": "h3",
+      "street_name": "Tank Bund Road Cross 3",
+      "required_l": 33885.0
+    },
+    "H4": {
+      "zone": "H",
+      "population": 271,
+      "street_code": "h4",
+      "street_name": "Tank Bund Road Cross 4",
+      "required_l": 36585.0
+    },
+    "H5": {
+      "zone": "H",
+      "population": 277,
+      "street_code": "h5",
+      "street_name": "Tank Bund Road Cross 5",
+      "required_l": 37395.0
+    },
+    "H6": {
+      "zone": "H",
+      "population": 218,
+      "street_code": "h6",
+      "street_name": "Tank Bund Road Cross 6",
+      "required_l": 29430.0
+    },
+    "H7": {
+      "zone": "H",
+      "population": 218,
+      "street_code": "h7",
+      "street_name": "Tank Bund Road Cross 7",
+      "required_l": 29430.0
+    },
+    "H8": {
+      "zone": "H",
+      "population": 239,
+      "street_code": "h8",
+      "street_name": "Tank Bund Road Cross 8",
+      "required_l": 32265.0
+    }
+  },
+  "valves": {
+    "V_A": {
+      "zone": "A",
+      "full_turns": 12,
+      "diameter_mm": 150,
+      "landmark": "Gandhi Nagar, near Hanuman temple",
+      "lonlat": [
+        76.643494,
+        12.305647
+      ]
+    },
+    "V_B": {
+      "zone": "B",
+      "full_turns": 12,
+      "diameter_mm": 150,
+      "landmark": "Ashok Colony, opposite ration shop",
+      "lonlat": [
+        76.644597,
+        12.304353
+      ]
+    },
+    "V_C": {
+      "zone": "C",
+      "full_turns": 12,
+      "diameter_mm": 150,
+      "landmark": "Nehru Street, beside primary school",
+      "lonlat": [
+        76.647264,
+        12.305647
+      ]
+    },
+    "V_D": {
+      "zone": "D",
+      "full_turns": 10,
+      "diameter_mm": 150,
+      "landmark": "Temple Road, next to bus stop",
+      "lonlat": [
+        76.650482,
+        12.304353
+      ]
+    },
+    "V_E": {
+      "zone": "E",
+      "full_turns": 10,
+      "diameter_mm": 150,
+      "landmark": "Market Lane, behind panchayat office",
+      "lonlat": [
+        76.6537,
+        12.305647
+      ]
+    },
+    "V_F": {
+      "zone": "F",
+      "full_turns": 10,
+      "diameter_mm": 150,
+      "landmark": "Weavers Colony, near peepal tree",
+      "lonlat": [
+        76.656918,
+        12.304353
+      ]
+    },
+    "V_G": {
+      "zone": "G",
+      "full_turns": 8,
+      "diameter_mm": 150,
+      "landmark": "Hill View Layout, corner of milk dairy",
+      "lonlat": [
+        76.659768,
+        12.305647
+      ]
+    },
+    "V_H": {
+      "zone": "H",
+      "full_turns": 8,
+      "diameter_mm": 150,
+      "landmark": "Tank Bund Road, opposite PHC",
+      "lonlat": [
+        76.660871,
+        12.304353
+      ]
+    }
+  },
+  "depot": {
+    "node": "S0",
+    "label": "Waterworks office",
+    "lonlat": [
+      76.64,
+      12.305
+    ]
+  }
+}

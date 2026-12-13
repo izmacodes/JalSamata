@@ -1,0 +1,112 @@
+{
+  "schedule": [
+    {
+      "valve": "V_G",
+      "open_min": 300,
+      "close_min": 445,
+      "turns": 8.0
+    },
+    {
+      "valve": "V_H",
+      "open_min": 355,
+      "close_min": 500,
+      "turns": 3.5
+    },
+    {
+      "valve": "V_F",
+      "open_min": 385,
+      "close_min": 530,
+      "turns": 7.5
+    },
+    {
+      "valve": "V_E",
+      "open_min": 445,
+      "close_min": 615,
+      "turns": 10.0
+    },
+    {
+      "valve": "V_D",
+      "open_min": 440,
+      "close_min": 565,
+      "turns": 10.0
+    },
+    {
+      "valve": "V_C",
+      "open_min": 495,
+      "close_min": 660,
+      "turns": 12.0
+    },
+    {
+      "valve": "V_B",
+      "open_min": 530,
+      "close_min": 660,
+      "turns": 12.0
+    },
+    {
+      "valve": "V_A",
+      "open_min": 535,
+      "close_min": 660,
+      "turns": 12.0
+    }
+  ],
+  "objective": 0.31091,
+  "metrics": {
+    "jain_w": 0.9156,
+    "mean_s": 0.774,
+    "min_s": 0.3011,
+    "objective": 0.3109,
+    "dry_nodes": 0,
+    "nodes": 64,
+    "zone_s": {
+      "A": 0.8887,
+      "B": 0.9391,
+      "C": 0.8944,
+      "D": 0.7679,
+      "E": 0.7521,
+      "F": 0.6571,
+      "G": 0.6751,
+      "H": 0.6285
+    },
+    "min_zone_s": 0.6285,
+    "required_l": 2393145.0,
+    "delivered_l": 1852243.2,
+    "deficit_l": 540901.8
+  },
+  "baseline_metrics": {
+    "jain_w": 0.7376,
+    "mean_s": 0.5916,
+    "min_s": 0.0293,
+    "objective": -0.5051,
+    "dry_nodes": 6,
+    "nodes": 64,
+    "zone_s": {
+      "A": 0.95,
+      "B": 0.9644,
+      "C": 0.7969,
+      "D": 0.7379,
+      "E": 0.5688,
+      "F": 0.3537,
+      "G": 0.1377,
+      "H": 0.2659
+    },
+    "min_zone_s": 0.1377,
+    "required_l": 2393145.0,
+    "delivered_l": 1415876.0,
+    "deficit_l": 977269.0
+  },
+  "zone_disadvantage": {
+    "A": 0.035,
+    "B": 0.049,
+    "C": 0.222,
+    "D": 0.305,
+    "E": 0.477,
+    "F": 0.671,
+    "G": 0.904,
+    "H": 0.78
+  },
+  "n_simulations": 400,
+  "elapsed_s": 26.68,
+  "converged": false,
+  "method": "physics-heuristic+local-search",
+  "computed_at": "2026-12-13T11:46:35.893885+00:00"
+}
