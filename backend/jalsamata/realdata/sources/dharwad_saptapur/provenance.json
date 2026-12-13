@@ -1,0 +1,24 @@
+{
+  "elevation": {
+    "api": "https://api.opentopodata.org/v1/srtm30m",
+    "dataset": "SRTM GL1 (30 m)",
+    "retrieved": "2026-12-13T13:32:15+00:00",
+    "new_points": 0,
+    "attribution": "NASA SRTM via OpenTopoData",
+    "license": "public domain"
+  },
+  "population": {
+    "dataset": "WorldPop 2020 1 km aggregated, India (ind_ppp_2020_1km_Aggregated.tif)",
+    "cells": 4,
+    "retrieved": "2026-12-13T13:32:15+00:00",
+    "license": "CC BY 4.0",
+    "attribution": "WorldPop (www.worldpop.org), University of Southampton",
+    "url": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km/2020/IND/ind_ppp_2020_1km_Aggregated.tif"
+  },
+  "osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=75.005,15.452,75.015,15.461",
+    "retrieved": "2026-12-13T13:32:15+00:00",
+    "license": "ODbL 1.0",
+    "attribution": "\u00a9 OpenStreetMap contributors"
+  }
+}

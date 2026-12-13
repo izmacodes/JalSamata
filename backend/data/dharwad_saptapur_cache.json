@@ -1,0 +1,112 @@
+{
+  "schedule": [
+    {
+      "valve": "V_D",
+      "open_min": 300,
+      "close_min": 425,
+      "turns": 10.0
+    },
+    {
+      "valve": "V_B",
+      "open_min": 330,
+      "close_min": 455,
+      "turns": 11.5
+    },
+    {
+      "valve": "V_A",
+      "open_min": 365,
+      "close_min": 490,
+      "turns": 9.25
+    },
+    {
+      "valve": "V_F",
+      "open_min": 400,
+      "close_min": 525,
+      "turns": 10.5
+    },
+    {
+      "valve": "V_E",
+      "open_min": 435,
+      "close_min": 560,
+      "turns": 10.5
+    },
+    {
+      "valve": "V_G",
+      "open_min": 470,
+      "close_min": 595,
+      "turns": 8.25
+    },
+    {
+      "valve": "V_C",
+      "open_min": 500,
+      "close_min": 635,
+      "turns": 9.5
+    },
+    {
+      "valve": "V_H",
+      "open_min": 530,
+      "close_min": 660,
+      "turns": 7.25
+    }
+  ],
+  "objective": -0.07918,
+  "metrics": {
+    "jain_w": 0.9355,
+    "mean_s": 0.8777,
+    "min_s": 0.0499,
+    "objective": -0.0792,
+    "dry_nodes": 2,
+    "nodes": 119,
+    "zone_s": {
+      "A": 0.7356,
+      "B": 0.9103,
+      "C": 0.9814,
+      "D": 0.9364,
+      "E": 0.6292,
+      "F": 0.9662,
+      "G": 0.8437,
+      "H": 1.0
+    },
+    "min_zone_s": 0.6292,
+    "required_l": 2088180.0,
+    "delivered_l": 1832722.6,
+    "deficit_l": 255457.4
+  },
+  "baseline_metrics": {
+    "jain_w": 0.6829,
+    "mean_s": 0.5748,
+    "min_s": 0.0,
+    "objective": -0.6075,
+    "dry_nodes": 19,
+    "nodes": 119,
+    "zone_s": {
+      "A": 0.4899,
+      "B": 0.3802,
+      "C": 0.9024,
+      "D": 0.2412,
+      "E": 0.5438,
+      "F": 0.4676,
+      "G": 0.6498,
+      "H": 0.9925
+    },
+    "min_zone_s": 0.2412,
+    "required_l": 2088180.0,
+    "delivered_l": 1200224.7,
+    "deficit_l": 887955.3
+  },
+  "zone_disadvantage": {
+    "A": 0.657,
+    "B": 0.687,
+    "C": 0.169,
+    "D": 0.732,
+    "E": 0.387,
+    "F": 0.51,
+    "G": 0.363,
+    "H": 0.005
+  },
+  "n_simulations": 87,
+  "elapsed_s": 10.19,
+  "converged": true,
+  "method": "physics-heuristic+local-search",
+  "computed_at": "2026-12-13T13:34:46.457828+00:00"
+}

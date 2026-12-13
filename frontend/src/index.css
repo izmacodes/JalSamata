@@ -1,9 +1,12 @@
 @import "tailwindcss";
+@import "@fontsource-variable/manrope";
 
-/* JalSamata design tokens — light, operational, water-first.
-   Red is reserved for dry nodes / critical states only. */
+/* JalSamata design language: "hydro-cartographic".
+   Deep navy ink (survey maps), water blue as the single accent, topographic contour
+   lines as the brand motif. Calm, precise, operational. Red is reserved for dry
+   nodes / critical states only; amber for warnings; green for satisfied. */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari",
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari",
     "Noto Sans Kannada", "Noto Sans Tamil", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -35,6 +38,13 @@
 
   --color-manual: #b5651d;       /* chart series: manual baseline (validated pair) */
   --color-plan: #1f6fc5;         /* chart series: JalSamata plan */
+
+  --color-navy-900: #0a1f33;     /* sidebar, hero */
+  --color-navy-800: #102a44;
+  --color-navy-700: #1a3a5a;
+
+  --shadow-card: 0 1px 2px rgb(15 42 67 / 0.04), 0 2px 8px -2px rgb(15 42 67 / 0.06);
+  --shadow-pop: 0 12px 32px -8px rgb(15 42 67 / 0.22), 0 2px 6px rgb(15 42 67 / 0.08);
 }
 
 html, body, #root { height: 100%; }
@@ -51,7 +61,10 @@ body {
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 
-@utility panel { @apply bg-surface border border-line rounded-xl; }
+@utility panel { @apply bg-surface border border-line rounded-xl; box-shadow: var(--shadow-card); }
+@utility pop { @apply bg-surface border border-line rounded-xl; box-shadow: var(--shadow-pop); }
+@utility input { @apply rounded-lg border border-line bg-white px-2.5 py-1.5 text-sm text-ink placeholder:text-ink-3 focus:border-water-500 focus:outline-none focus:ring-2 focus:ring-water-100; }
+@utility h-title { @apply text-[22px] font-extrabold tracking-[-0.02em] text-ink; }
 @utility label { @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3; }
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors disabled:opacity-50; }
 @utility btn-primary { @apply btn bg-ink text-white hover:bg-[#1a3d5e]; }
@@ -60,6 +73,15 @@ button:disabled { cursor: not-allowed; }
 @utility chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold; }
 
 .maplibregl-ctrl-attrib { font-size: 10px; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+
+/* brand motif: topographic contour lines (decorative surfaces only) */
+.contours {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560' fill='none' stroke='%235fb0f0' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M-20 120c80-50 150-40 210 0s140 70 230 20 140-40 160-20'/%3E%3Cpath d='M-20 160c90-50 160-30 220 10s130 60 220 15 130-30 160-10'/%3E%3Cpath d='M-20 205c95-45 170-25 230 15s120 50 210 10 130-25 160-5'/%3E%3Cpath d='M-20 255c100-40 180-20 240 20s110 40 200 5 130-20 160 0'/%3E%3Cpath d='M-20 310c105-35 185-15 245 25s100 30 190 0 130-15 165 5'/%3E%3Cpath d='M-20 370c110-30 190-10 250 30s90 20 180-5 130-10 170 10'/%3E%3Cpath d='M-20 435c115-25 195-5 255 35s80 10 170-10 130-5 175 15'/%3E%3Cpath d='M-20 505c120-20 200 0 260 40s70 0 160-15 130 0 180 20'/%3E%3Cellipse cx='420' cy='120' rx='60' ry='34'/%3E%3Cellipse cx='420' cy='120' rx='34' ry='18'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

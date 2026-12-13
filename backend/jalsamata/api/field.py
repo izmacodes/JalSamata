@@ -99,7 +99,9 @@ def resident_today(street_code: str, s: Session = Depends(get_session)):
     net = s.get(Network, node.network_id)
     return {"street_code": node.street_code, "street_name": node.street_name, "zone": node.zone_code,
             "service_date": date, "window": window, "counts": sv.report_counts(s, node.street_code, date),
-            "synthetic_network": net.synthetic, "now_min": sv.service_now_min(s)}
+            "synthetic_network": net.synthetic, "now_min": sv.service_now_min(s),
+            "data_class": sv.model_for(s, node.network_id).meta.get("data_class",
+                                                                     "synthetic" if net.synthetic else "imported")}
 
 
 class ReportIn(BaseModel):

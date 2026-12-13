@@ -12,6 +12,7 @@ type Today = {
   window: { open_min: number; close_min: number; open: string; close: string } | null
   counts: { water_came: number; low_pressure: number; no_water: number; total: number }
   synthetic_network: boolean
+  data_class?: string
 }
 type Category = 'water_came' | 'low_pressure' | 'no_water'
 type Pending = { street_code: string; category: Category; tap_time_min: number | null; device_token: string }
@@ -226,6 +227,7 @@ export default function Resident() {
       <footer className="mt-auto pt-8 text-center text-xs leading-relaxed text-ink-3">
         <p>{t.privacy}</p>
         {today?.synthetic_network && <p className="mt-1 font-semibold text-warn-700">{t.demo}</p>}
+        {today?.data_class === 'real-geometry-inferred-network' && <p className="mt-1 font-semibold text-warn-700">{t.demoReal}</p>}
       </footer>
     </div>
   )

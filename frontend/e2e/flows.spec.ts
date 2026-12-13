@@ -99,3 +99,84 @@ test('valveman route card works offline and syncs after reconnection', async ({ 
   expect(statuses.filter((s: string) => s === 'cant_do').length).toBeGreaterThanOrEqual(1)
   await page.screenshot({ path: `${SHOTS}/valveman-synced.png` })
 })
+
+test('real-location network: switch to Saptapur, Dharwad, satellite basemap, profile and provenance', async ({ page }) => {
+  await page.goto('/engineer')
+  await page.getByLabel('Username').fill('engineer')
+  await page.getByLabel('Password').fill('jalsamata-demo')
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  await expect(page.getByText('Weighted Jain J_w')).toBeVisible()
+  await expect(page.getByText('SYNTHETIC DATA')).toBeVisible()
+  await page.getByLabel('Network').selectOption({ label: 'Saptapur, Dharwad' })
+  await expect(page.getByText('REAL STREETS · INFERRED PIPES')).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByText('of 119 streets')).toBeVisible()
+  // real networks open on satellite imagery; the synthetic one does not
+  await expect(page.getByRole('radio', { name: 'Satellite' })).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByText('Terrain & hydraulic grade — source to street')).toBeVisible()
+  await expect(page.getByText(/Ground \(SRTM\)/)).toBeVisible({ timeout: 15_000 })
+  await page.getByRole('radio', { name: 'elevation' }).click()
+  await expect(page.getByText('Ground elevation (SRTM 30 m)')).toBeVisible()
+  await page.getByRole('link', { name: 'Data & methods' }).click()
+  await expect(page.getByText('© OpenStreetMap contributors · licence ODbL 1.0')).toBeVisible()
+  await expect(page.getByText('Inferred / assumed (not real data)')).toBeVisible()
+  await page.screenshot({ path: `${SHOTS}/engineer-real.png`, fullPage: true })
+  // the choice persists across reloads
+  await page.reload()
+  await expect(page.getByText('REAL STREETS · INFERRED PIPES')).toBeVisible({ timeout: 20_000 })
+})
+
+test('console shell: search, notifications, reports table, schedules, audit, help', async ({ page, request }) => {
+  await page.goto('/engineer')
+  await page.getByLabel('Username').fill('engineer')
+  await page.getByLabel('Password').fill('jalsamata-demo')
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  await page.getByLabel('Network').selectOption({ label: 'Demo Ward 7' })
+  await expect(page.getByText('SYNTHETIC DATA')).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByText('Live', { exact: true })).toBeVisible({ timeout: 10_000 })
+
+  // global search focuses the map on a street (keyboard shortcut "/")
+  await page.keyboard.press('/')
+  await page.keyboard.type('Hill View Layout Cross 5')
+  await expect(page.getByRole('listbox').getByRole('option', { name: /Hill View Layout Cross 5/ })).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.maplibregl-marker', { hasText: 'Hill View Layout Cross 5' })).toBeVisible()
+
+  // a live report becomes a notification
+  await request.post('/api/reports', { data: { street_code: 'c2', category: 'no_water', device_token: 'e2e-shell-notification-01' } })
+  await expect(page.getByRole('button', { name: /Notifications, \d+ unread/ })).toBeVisible({ timeout: 3000 })
+  await page.getByRole('button', { name: /Notifications/ }).click()
+  await page.getByRole('button', { name: /Report · C2/ }).first().click()
+  await expect(page).toHaveURL(/\/engineer\/reports$/)
+
+  // reports: filter, sort, detail drawer, CSV download
+  await expect(page.getByRole('heading', { name: 'Resident reports', level: 2 })).toBeVisible()
+  await page.getByLabel('Search reports').fill('c2')
+  await expect(page.locator('tbody tr').first()).toContainText('C2')
+  await page.getByLabel('Category').selectOption('no_water')
+  await page.getByRole('button', { name: /Trust/ }).click()
+  await page.locator('tbody tr').first().click()
+  await expect(page.getByRole('dialog')).toContainText('Trust engine reasoning')
+  await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
+  const dl = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export CSV' }).click()
+  expect((await dl).suggestedFilename()).toMatch(/^jalsamata-reports-.*\.csv$/)
+
+  // schedules: detail with valve windows and CSV
+  await page.getByRole('link', { name: 'Schedules' }).click()
+  await expect(page.getByText('Valve windows')).toBeVisible()
+  await expect(page.locator('tbody tr').first()).toBeVisible()
+
+  // audit log shows the report and login entries and is searchable
+  await page.getByRole('link', { name: 'Audit log' }).click()
+  await page.getByLabel('Search audit log').fill('auth.login')
+  await expect(page.locator('tbody tr').first()).toContainText('auth.login')
+
+  await page.getByRole('link', { name: 'Help' }).click()
+  await expect(page.getByText('A supply day in six steps')).toBeVisible()
+  await page.screenshot({ path: `${SHOTS}/engineer-help.png`, fullPage: true })
+
+  // user menu: sign out returns to the login screen
+  await page.getByRole('button', { name: 'Account menu' }).click()
+  await page.getByRole('menuitem', { name: 'Sign out' }).click()
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible()
+})

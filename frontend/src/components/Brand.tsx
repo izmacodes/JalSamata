@@ -32,3 +32,18 @@ export function SyntheticBadge() {
     </span>
   )
 }
+
+export function RealGeometryBadge() {
+  return (
+    <span className="chip border border-[#bfe0cf] bg-ok-50 text-ok-700" title="Streets (OpenStreetMap), terrain (SRTM 30 m) and population (WorldPop) are real data. The pipe network, ESR, diameters and zones are inferred engineering assumptions — not the municipal network.">
+      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .8c1.9 2.6 3.2 4.3 3.2 5.6a3.2 3.2 0 0 1-6.4 0C1.8 5.1 3.1 3.4 5 .8z" fill="currentColor" /></svg>
+      REAL STREETS · INFERRED PIPES
+    </span>
+  )
+}
+
+export function DataBadge({ dataClass }: { dataClass?: string }) {
+  if (dataClass === 'real-geometry-inferred-network') return <RealGeometryBadge />
+  if (dataClass === 'imported') return <span className="chip border border-line bg-canvas text-ink-2" title="Network imported by an engineer">IMPORTED NETWORK</span>
+  return <SyntheticBadge />
+}

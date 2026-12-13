@@ -88,3 +88,24 @@ L_z = ⌈D_z / 10 000 L⌉
 ```
 
 The drop point is the street with the largest shortfall. All values are labelled simulation estimates. Dispatch is a recorded engineer decision; nothing is sent automatically.
+
+## 9. Real-location network inference (`realdata/build.py`)
+This builds a hydraulically plausible network from real public geodata when no utility pipe GIS is available. Full sources and assumptions are in [REAL_DATA.md](REAL_DATA.md).
+
+1. **Street graph.** Take drivable OSM ways inside the bbox and keep the largest connected component. Contract chains of degree-2 nodes, keeping the polylines. Merge junctions joined by edges shorter than 30 m (at their centroid), then contract again.
+2. **Elevation.** Each junction gets the cached SRTM 30 m value at its coordinate. The build fails loudly if one is missing, and never invents a value.
+3. **ESR.** Placed at the highest junction (or a configured hint); head = ground + staging (18 m).
+4. **Zones.** k seeds by farthest-point sampling, then an additively weighted graph-Voronoi partition: each junction goes to the zone minimising offset_i + shortest-path distance.
+   - Offsets are raised for overloaded zones until every zone's street frontage is within ±20% of the mean.
+   - Additive offsets keep every cell connected, because a shortest path to a seed stays inside its cell.
+   - Streets crossing a boundary are dropped and assumed to hold closed boundary valves.
+   - Zones are lettered by street distance of their inlet (the zone junction nearest the ESR).
+5. **Population.** P_total = Σ cells WorldPop_c × overlap(c, bbox). Junction i receives P_total × w_i / Σw, where w_i = frontage_i × density(cell of i) and frontage = half the incident street length.
+6. **Distribution mains.** For each zone, build the shortest-path tree from the inlet; downstream design flow Q = Σ R_i / (2 h).
+   - Tree pipe: d = smallest commercial size ≥ √(4Q / (π · 1.5 m/s)), minimum 80 mm.
+   - Loop-closing streets: 80 mm.
+7. **Trunk.** Take the union of shortest street paths from the ESR to each zone inlet, as separate trunk junctions and pipes. Each segment is sized for 1.0 m/s at its share of source capacity, minimum 150 mm.
+   - The zone TCV sits between the trunk node and the zone inlet; the source FCV sits between `S0` and the trunk root.
+8. **Source capacity.** = supply ratio (1.02) × daily requirement / window length.
+
+The build is deterministic: sorted iteration and no randomness. It runs offline from `realdata/sources/<area>/`, and tests block sockets to prove it.

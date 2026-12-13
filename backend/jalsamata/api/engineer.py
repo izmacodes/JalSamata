@@ -44,8 +44,19 @@ def login(body: LoginIn, request: Request, s: Session = Depends(get_session)):
 # ------------------------------------------------------------------ networks
 @router.get("/networks", tags=["networks"])
 def list_networks(s: Session = Depends(get_session), _: Principal = Depends(require_engineer)):
-    return [{"id": n.id, "name": n.name, "synthetic": n.synthetic, "created_at": n.created_at}
-            for n in s.exec(select(Network))]
+    out = []
+    for n in s.exec(select(Network).order_by(Network.id)):
+        info = _net_info(sv.model_for(s, n.id).meta)
+        out.append({"id": n.id, "name": n.name, "synthetic": n.synthetic, "created_at": n.created_at,
+                    "data_class": info["data_class"], "area": info["area"]})
+    return out
+
+
+def _net_info(meta: dict) -> dict:
+    """Data provenance for the UI: what is real, what is synthetic or inferred."""
+    cls = meta.get("data_class") or ("synthetic" if meta.get("synthetic", True) else "imported")
+    return {"data_class": cls, "area": meta.get("area"), "provenance": meta.get("provenance"),
+            "summary": meta.get("summary")}
 
 
 @router.post("/networks", tags=["networks"], status_code=201)
@@ -97,11 +108,14 @@ def network_state(network_id: int, s: Session = Depends(get_session), _: Princip
                 "timeline": sv.node_series(res), "node_order": res.node_ids}
 
     pipes = []
+    trunk = set(model.meta.get("trunk_links", []))
     for name, link in model.wn.links():
         a, b = link.start_node.coordinates, link.end_node.coordinates
+        verts = [list(v) for v in getattr(link, "vertices", None) or []]
         pipes.append({"id": name, "type": link.link_type, "from": link.start_node_name,
-                      "to": link.end_node_name, "coords": [list(a), list(b)],
-                      "diameter_mm": round(link.diameter * 1000)})
+                      "to": link.end_node_name, "coords": [list(a), *verts, list(b)],
+                      "diameter_mm": round(link.diameter * 1000),
+                      "trunk": name in trunk or name.startswith("PT_")})
     events = []
     on_time = done = 0
     if active is not None:
@@ -115,7 +129,7 @@ def network_state(network_id: int, s: Session = Depends(get_session), _: Princip
                 if e.completed_min is not None and abs(e.completed_min - e.target_min) <= settings.tw_tolerance_min:
                     on_time += 1
     return {
-        "network": {"id": net.id, "name": net.name, "synthetic": net.synthetic},
+        "network": {"id": net.id, "name": net.name, "synthetic": net.synthetic, **_net_info(model.meta)},
         "service_date": sv.service_date(s), "now_min": sv.service_now_min(s), "demo_mode": settings.demo_mode,
         "source": model.meta["source"], "depot": model.meta["depot"],
         "zones": [{"code": z.code, "name": z.name, "valve": z.valve_code, "multiplier": round(z.demand_multiplier, 4),
@@ -137,6 +151,51 @@ def network_state(network_id: int, s: Session = Depends(get_session), _: Princip
                         "pdd_required_pressure_m": settings.pdd_required_pressure_m,
                         "lifeline_s": settings.lifeline_s, "tanker_capacity_l": settings.tanker_capacity_l},
     }
+
+
+@router.get("/networks/{network_id}/profile", tags=["networks"])
+def network_profile(network_id: int, node: str, plan: Literal["active", "manual"] = "active",
+                    s: Session = Depends(get_session), _: Principal = Depends(require_engineer)):
+    """Ground and hydraulic-grade profile along the shortest pipe path from the source to ``node``,
+    for every 15-minute step of the selected plan's simulated day."""
+    import networkx as nx
+    import numpy as np
+
+    if s.get(Network, network_id) is None:
+        raise HTTPException(404, "network not found")
+    model = sv.model_for(s, network_id)
+    wn = model.wn
+    if node not in wn.junction_name_list:
+        raise HTTPException(404, "unknown node")
+    g = nx.Graph()
+    for name, link in wn.links():
+        g.add_edge(link.start_node_name, link.end_node_name, w=getattr(link, "length", 0.0) or 0.0, link=name)
+    start = model.meta["depot"]["node"]
+    try:
+        path = nx.shortest_path(g, start, node, weight="w")
+    except nx.NetworkXNoPath:
+        raise HTTPException(422, "node not connected to the source")
+    sched = sv.active_schedule(s, network_id) if plan == "active" else sv.manual_schedule(s, network_id)
+    if sched is None:
+        raise HTTPException(404, "no schedule")
+    wins = sv.executed_windows(s, sched) if plan == "active" else sv.windows_of(sched)
+    res, _m = sv.simulate_cached(model, wins, sv.multipliers(s, network_id), sv.sim_disruptions(s, network_id))
+    step = [i for i, t in enumerate(res.times_min) if int(t) % 15 == 0]
+    col = {n: ("d", i) for i, n in enumerate(res.node_ids)} | {n: ("a", i) for i, n in enumerate(res.aux_ids)}
+    pts, dist = [], 0.0
+    for k, n in enumerate(path):
+        if k:
+            dist += g.edges[path[k - 1], n]["w"]
+        jn = wn.get_node(n)
+        kind, i = col[n]
+        pr = (res.pressure_m if kind == "d" else res.aux_pressure_m)[step, i]
+        pts.append({"id": n, "dist_m": round(dist, 1), "ground_m": round(float(jn.elevation), 2),
+                    "zone": model.meta["nodes"].get(n, {}).get("zone"),
+                    "via": g.edges[path[k - 1], n]["link"] if k else None,
+                    "pressure_m": np.round(pr, 2).tolist()})
+    return {"node": node, "plan": plan, "schedule_id": sched.id, "times_min": [float(res.times_min[i]) for i in step],
+            "required_pressure_m": settings.pdd_required_pressure_m, "path": pts,
+            "source_head_m": model.meta["source"].get("esr_head_m")}
 
 
 # ------------------------------------------------------------------ schedules

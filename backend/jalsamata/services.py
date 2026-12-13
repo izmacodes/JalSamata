@@ -157,7 +157,7 @@ _sim_cache: dict[str, dict] = {}
 
 
 def simulate_cached(model: HydraulicModel, windows: list[ValveWindow], mult: dict, disr: list) -> tuple:
-    key = hashlib.sha1(json.dumps([[w.as_dict() for w in windows], sorted(mult.items()),
+    key = hashlib.sha1(json.dumps([str(model.inp_path), [w.as_dict() for w in windows], sorted(mult.items()),
                                    [d.__dict__ for d in disr]], sort_keys=True).encode()).hexdigest()
     if key not in _sim_cache:
         if len(_sim_cache) > 64:

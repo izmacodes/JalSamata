@@ -22,7 +22,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/r/:streetCode" element={<Resident />} />
           <Route path="/valveman" element={<ValvemanEntry />} />
           <Route path="/valveman/:id" element={<Valveman />} />
-          <Route path="/engineer" element={<Engineer />} />
+          <Route path="/engineer/*" element={<Engineer />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </Suspense>

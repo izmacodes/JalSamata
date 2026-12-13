@@ -52,7 +52,7 @@ export function ScheduleGantt({ state, manual, plan, nowMin, scrubMin, events }:
           const eo = evByKey.get(`${z.valve}:open`), ec = evByKey.get(`${z.valve}:close`)
           return (
             <g key={z.code}>
-              <text x={8} y={y + 13} style={{ fontSize: 12, fontWeight: 600, fill: '#0f2a43' }}>{z.code} · {z.name}</text>
+              <text x={8} y={y + 13} style={{ fontSize: 12, fontWeight: 600, fill: '#0f2a43' }}><title>{z.name}</title>{z.code} · {z.name.length > 17 ? z.name.slice(0, 16) + '…' : z.name}</text>
               <text x={8} y={y + 25} style={{ fontSize: 10, fill: '#6b7f92' }}>{z.valve.replace('V_', 'V-')} · ×{z.multiplier.toFixed(2)} demand</text>
               {bar(mw.get(z.valve), y + 3, 5, MANUAL, 'Manual', v.full_turns)}
               {bar(pw.get(z.valve), y + 11, 13, PLAN, 'Plan', v.full_turns)}

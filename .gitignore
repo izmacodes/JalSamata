@@ -16,3 +16,5 @@ frontend/playwright-report/
 .env
 *.local
 .DS_Store
+# EPANET temp files created while simulations run
+backend/en[A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9]

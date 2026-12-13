@@ -69,6 +69,8 @@ class SimResult:
     zone_of: list[str]
     runtime_s: float
     warnings: list[str] = field(default_factory=list)
+    aux_ids: list[str] = field(default_factory=list)          # non-demand junctions (trunk, source)
+    aux_pressure_m: np.ndarray | None = None                  # (T, M)
 
     def zone_satisfaction(self) -> dict[str, float]:
         out: dict[str, list] = {}
@@ -292,6 +294,9 @@ class HydraulicModel:
         delivered = cum[-1]
         sat = np.minimum(1.0, delivered / required)
         cum_sat = np.minimum(1.0, cum / required[None, :])
+        demand_set = set(self.node_ids)
+        aux = [n for n in wn.junction_name_list if n not in demand_set]
+        aux_p = res.node["pressure"][aux].to_numpy() if aux else None
         return SimResult(times, self.node_ids, delivered, required, sat, cum_sat,
                          np.clip(prs, -5, None), self.weights, self.zone_of,
-                         _time.perf_counter() - t0, warnings)
+                         _time.perf_counter() - t0, warnings, aux, aux_p)

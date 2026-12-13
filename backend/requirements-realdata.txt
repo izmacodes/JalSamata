@@ -1,0 +1,1 @@
+rasterio>=1.4  # only for jalsamata.realdata.fetch (reading the WorldPop GeoTIFF)

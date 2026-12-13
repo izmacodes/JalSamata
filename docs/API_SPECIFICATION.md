@@ -19,9 +19,10 @@ Auth: `Authorization: Bearer <JWT>` (HS256, 12 h). Roles are `engineer` and `val
 ## Networks
 | Method | Path | Role | Notes |
 |---|---|---|---|
-| GET | `/networks` | engineer | list |
+| GET | `/networks` | engineer | list with `data_class` (`synthetic` \| `real-geometry-inferred-network` \| `imported`) and `area` |
 | POST | `/networks` | engineer | multipart `name`, `inp` (.inp ≤ 20 MB), `zones` (JSON). Validated with EPANET before storage; 422 on invalid |
-| GET | `/networks/{id}/state` | engineer | geometry, zones and multipliers, manual and live plan simulations (metrics, per-node S, 15-min timeline), events, disruptions, assumptions |
+| GET | `/networks/{id}/state` | engineer | geometry (pipe `coords` include street-following vertices; `trunk` flag), zones and multipliers, manual and live plan simulations (metrics, per-node S, 15-min timeline), events, disruptions, assumptions; `network` carries `data_class`, `area`, `provenance` (source URLs, retrieval time, licence) and `summary` |
+| GET | `/networks/{id}/profile?node=&plan=active\|manual` | engineer | ground and hydraulic-grade longitudinal section along the shortest pipe path from the source to `node`: per path point `dist_m`, `ground_m`, `pressure_m[]` (15-min steps; EPANET values, negative = grade below ground) |
 
 ## Schedules and jobs
 | Method | Path | Role | Notes |
@@ -44,7 +45,7 @@ Auth: `Authorization: Bearer <JWT>` (HS256, 12 h). Roles are `engineer` and `val
 ## Residents (public)
 | Method | Path | Notes |
 |---|---|---|
-| GET | `/r/{street_code}/today` | street, expected window, today's counts |
+| GET | `/r/{street_code}/today` | street, expected window, today's counts, `synthetic_network`, `data_class` (UI labels simulated times as not official) |
 | POST | `/reports` | `{street_code, category: water_came\|low_pressure\|no_water, device_token (16–128 chars), tap_time_min?}` → `{duplicate, counts}`. Limits: 6/min per device, 30/min per IP |
 | POST | `/webhooks/ivr` | **simulated** gateway. Header `X-Webhook-Secret`; form `caller, street_code, digits(1/2/3)` |
 | POST | `/webhooks/whatsapp` | **simulated**. Header `X-Webhook-Secret`; form `sender, body="<street> <1\|2\|3\|came\|low\|no>"` |

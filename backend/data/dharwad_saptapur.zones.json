@@ -1,0 +1,1306 @@
+{
+  "name": "Saptapur, Dharwad (real streets & terrain; pipes inferred)",
+  "synthetic": false,
+  "data_class": "real-geometry-inferred-network",
+  "coord_system": "lonlat",
+  "area": {
+    "key": "dharwad_saptapur",
+    "name": "Saptapur, Dharwad",
+    "city": "Hubballi-Dharwad, Karnataka",
+    "bbox": [
+      15.452,
+      75.005,
+      15.461,
+      75.015
+    ]
+  },
+  "zones": {
+    "A": {
+      "name": "Near Hebich Memorial Church",
+      "valve": "V_A",
+      "root": "A1",
+      "nodes": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11"
+      ]
+    },
+    "B": {
+      "name": "Near Basel Mission Boys School and Junior College",
+      "valve": "V_B",
+      "root": "B1",
+      "nodes": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16"
+      ]
+    },
+    "C": {
+      "name": "Near Maruti / Hanuman Temple",
+      "valve": "V_C",
+      "root": "C1",
+      "nodes": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11"
+      ]
+    },
+    "D": {
+      "name": "Near Madani Masjid",
+      "valve": "V_D",
+      "root": "D1",
+      "nodes": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9"
+      ]
+    },
+    "E": {
+      "name": "Near Indian Bank, Allahabad Bank",
+      "valve": "V_E",
+      "root": "E1",
+      "nodes": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    },
+    "F": {
+      "name": "Near Jain Temple",
+      "valve": "V_F",
+      "root": "F1",
+      "nodes": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F20",
+        "F21",
+        "F22"
+      ]
+    },
+    "G": {
+      "name": "Near Anjuman College",
+      "valve": "V_G",
+      "root": "G1",
+      "nodes": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16"
+      ]
+    },
+    "H": {
+      "name": "Near Dattatreya Temple",
+      "valve": "V_H",
+      "root": "H1",
+      "nodes": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7",
+        "H8",
+        "H9",
+        "H10",
+        "H11",
+        "H12",
+        "H13",
+        "H14",
+        "H15"
+      ]
+    }
+  },
+  "nodes": {
+    "H1": {
+      "zone": "H",
+      "population": 204,
+      "required_l": 27540.0,
+      "street_code": "sp-h1",
+      "street_name": "Tikare Road",
+      "osm_ref": "4867961924"
+    },
+    "H2": {
+      "zone": "H",
+      "population": 179,
+      "required_l": 24165.0,
+      "street_code": "sp-h2",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "1661810856"
+    },
+    "H3": {
+      "zone": "H",
+      "population": 76,
+      "required_l": 10260.0,
+      "street_code": "sp-h3",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "9622953887"
+    },
+    "H4": {
+      "zone": "H",
+      "population": 115,
+      "required_l": 15525.0,
+      "street_code": "sp-h4",
+      "street_name": "Subhas Road",
+      "osm_ref": "3918759605"
+    },
+    "H5": {
+      "zone": "H",
+      "population": 171,
+      "required_l": 23085.0,
+      "street_code": "sp-h5",
+      "street_name": "Lane near Suprabha Eye Hospital",
+      "osm_ref": "2315622774"
+    },
+    "H6": {
+      "zone": "H",
+      "population": 25,
+      "required_l": 3375.0,
+      "street_code": "sp-h6",
+      "street_name": "Lane near Suprabha Eye Hospital",
+      "osm_ref": "9622953889"
+    },
+    "H7": {
+      "zone": "H",
+      "population": 19,
+      "required_l": 2565.0,
+      "street_code": "sp-h7",
+      "street_name": "Lane near Suprabha Eye Hospital",
+      "osm_ref": "9622953885"
+    },
+    "H8": {
+      "zone": "H",
+      "population": 148,
+      "required_l": 19980.0,
+      "street_code": "sp-h8",
+      "street_name": "Subhas Road",
+      "osm_ref": "4088842478"
+    },
+    "H9": {
+      "zone": "H",
+      "population": 28,
+      "required_l": 3780.0,
+      "street_code": "sp-h9",
+      "street_name": "Lane near Suprabha Eye Hospital",
+      "osm_ref": "9022039542"
+    },
+    "H10": {
+      "zone": "H",
+      "population": 98,
+      "required_l": 13230.0,
+      "street_code": "sp-h10",
+      "street_name": "Subhas Road",
+      "osm_ref": "669016017"
+    },
+    "H11": {
+      "zone": "H",
+      "population": 117,
+      "required_l": 15795.0,
+      "street_code": "sp-h11",
+      "street_name": "Subhas Road",
+      "osm_ref": "2315622775"
+    },
+    "H12": {
+      "zone": "H",
+      "population": 121,
+      "required_l": 16335.0,
+      "street_code": "sp-h12",
+      "street_name": "Lane near Mahalaxmi Women's Care",
+      "osm_ref": "4867962254"
+    },
+    "H13": {
+      "zone": "H",
+      "population": 13,
+      "required_l": 1755.0,
+      "street_code": "sp-h13",
+      "street_name": "Subhas Road",
+      "osm_ref": "4867962016"
+    },
+    "H14": {
+      "zone": "H",
+      "population": 62,
+      "required_l": 8370.0,
+      "street_code": "sp-h14",
+      "street_name": "Lane near Mahalaxmi Women's Care",
+      "osm_ref": "2315622106"
+    },
+    "H15": {
+      "zone": "H",
+      "population": 22,
+      "required_l": 2970.0,
+      "street_code": "sp-h15",
+      "street_name": "Lane near Vegetable Market",
+      "osm_ref": "9622923508"
+    },
+    "A1": {
+      "zone": "A",
+      "population": 51,
+      "required_l": 6885.0,
+      "street_code": "sp-a1",
+      "street_name": "Lane near Basel Mission Girls High School",
+      "osm_ref": "3585906006"
+    },
+    "A2": {
+      "zone": "A",
+      "population": 57,
+      "required_l": 7695.0,
+      "street_code": "sp-a2",
+      "street_name": "Lane near Pralhad Chebbi Diabetes Hospital",
+      "osm_ref": "3585906007"
+    },
+    "A3": {
+      "zone": "A",
+      "population": 43,
+      "required_l": 5805.0,
+      "street_code": "sp-a3",
+      "street_name": "Lane near Pralhad Chebbi Diabetes Hospital",
+      "osm_ref": "3585906005"
+    },
+    "A4": {
+      "zone": "A",
+      "population": 33,
+      "required_l": 4455.0,
+      "street_code": "sp-a4",
+      "street_name": "Lane near Basel Mission Girls High School",
+      "osm_ref": "9956283651"
+    },
+    "A5": {
+      "zone": "A",
+      "population": 365,
+      "required_l": 49275.0,
+      "street_code": "sp-a5",
+      "street_name": "Railway Station Road ( Sri Sadashiv Vodeyar Road )",
+      "osm_ref": "669015981"
+    },
+    "A6": {
+      "zone": "A",
+      "population": 21,
+      "required_l": 2835.0,
+      "street_code": "sp-a6",
+      "street_name": "Railway Station Road ( Sri Sadashiv Vodeyar Road )",
+      "osm_ref": "667020956"
+    },
+    "A7": {
+      "zone": "A",
+      "population": 71,
+      "required_l": 9585.0,
+      "street_code": "sp-a7",
+      "street_name": "Lane near Basel Mission Girls High School",
+      "osm_ref": "2307247794"
+    },
+    "A8": {
+      "zone": "A",
+      "population": 318,
+      "required_l": 42930.0,
+      "street_code": "sp-a8",
+      "street_name": "Pune Bangalore Road",
+      "osm_ref": "6017558910"
+    },
+    "A9": {
+      "zone": "A",
+      "population": 235,
+      "required_l": 31725.0,
+      "street_code": "sp-a9",
+      "street_name": "Pune Bangalore Road",
+      "osm_ref": "2303612654"
+    },
+    "A10": {
+      "zone": "A",
+      "population": 20,
+      "required_l": 2700.0,
+      "street_code": "sp-a10",
+      "street_name": "Lane near HDFC Bank",
+      "osm_ref": "3585322726"
+    },
+    "A11": {
+      "zone": "A",
+      "population": 120,
+      "required_l": 16200.0,
+      "street_code": "sp-a11",
+      "street_name": "Lane near State Bank of India",
+      "osm_ref": "1581230905"
+    },
+    "D1": {
+      "zone": "D",
+      "population": 503,
+      "required_l": 67905.0,
+      "street_code": "sp-d1",
+      "street_name": "Pune Bangalore Road",
+      "osm_ref": "6017559118"
+    },
+    "D2": {
+      "zone": "D",
+      "population": 298,
+      "required_l": 40230.0,
+      "street_code": "sp-d2",
+      "street_name": "Tikare Road",
+      "osm_ref": "1120479324"
+    },
+    "D3": {
+      "zone": "D",
+      "population": 361,
+      "required_l": 48735.0,
+      "street_code": "sp-d3",
+      "street_name": "Lane near CSI College of Commerce",
+      "osm_ref": "3583813605"
+    },
+    "D4": {
+      "zone": "D",
+      "population": 116,
+      "required_l": 15660.0,
+      "street_code": "sp-d4",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "1130738175"
+    },
+    "D5": {
+      "zone": "D",
+      "population": 152,
+      "required_l": 20520.0,
+      "street_code": "sp-d5",
+      "street_name": "Tikare Road",
+      "osm_ref": "9037283024"
+    },
+    "D6": {
+      "zone": "D",
+      "population": 83,
+      "required_l": 11205.0,
+      "street_code": "sp-d6",
+      "street_name": "Lane near Dharwad BRTS Terminal",
+      "osm_ref": "669019812"
+    },
+    "D7": {
+      "zone": "D",
+      "population": 88,
+      "required_l": 11880.0,
+      "street_code": "sp-d7",
+      "street_name": "Lane near Dharwad BRTS Terminal",
+      "osm_ref": "6017559106"
+    },
+    "D8": {
+      "zone": "D",
+      "population": 79,
+      "required_l": 10665.0,
+      "street_code": "sp-d8",
+      "street_name": "Lane near Dharwad BRTS Terminal",
+      "osm_ref": "6017558972"
+    },
+    "D9": {
+      "zone": "D",
+      "population": 89,
+      "required_l": 12015.0,
+      "street_code": "sp-d9",
+      "street_name": "Lane near Vithal Clinic and Nursing Home",
+      "osm_ref": "4297980577"
+    },
+    "E1": {
+      "zone": "E",
+      "population": 164,
+      "required_l": 22140.0,
+      "street_code": "sp-e1",
+      "street_name": "Lane near State Bank of India",
+      "osm_ref": "2306040717"
+    },
+    "E2": {
+      "zone": "E",
+      "population": 24,
+      "required_l": 3240.0,
+      "street_code": "sp-e2",
+      "street_name": "Lane near State Bank of India",
+      "osm_ref": "696399339"
+    },
+    "E3": {
+      "zone": "E",
+      "population": 187,
+      "required_l": 25245.0,
+      "street_code": "sp-e3",
+      "street_name": "Lane near State Bank of India",
+      "osm_ref": "9622960643"
+    },
+    "E4": {
+      "zone": "E",
+      "population": 128,
+      "required_l": 17280.0,
+      "street_code": "sp-e4",
+      "street_name": "Lane near Indian Bank, Allahabad Bank",
+      "osm_ref": "1581230928"
+    },
+    "E5": {
+      "zone": "E",
+      "population": 132,
+      "required_l": 17820.0,
+      "street_code": "sp-e5",
+      "street_name": "Lane near Indian Bank, Allahabad Bank",
+      "osm_ref": "4509937940"
+    },
+    "E6": {
+      "zone": "E",
+      "population": 140,
+      "required_l": 18900.0,
+      "street_code": "sp-e6",
+      "street_name": "Unnamed lane",
+      "osm_ref": "9622960644"
+    },
+    "E7": {
+      "zone": "E",
+      "population": 154,
+      "required_l": 20790.0,
+      "street_code": "sp-e7",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "1130737913"
+    },
+    "E8": {
+      "zone": "E",
+      "population": 144,
+      "required_l": 19440.0,
+      "street_code": "sp-e8",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1130738055"
+    },
+    "E9": {
+      "zone": "E",
+      "population": 136,
+      "required_l": 18360.0,
+      "street_code": "sp-e9",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1130738187"
+    },
+    "E10": {
+      "zone": "E",
+      "population": 282,
+      "required_l": 38070.0,
+      "street_code": "sp-e10",
+      "street_name": "Unnamed lane",
+      "osm_ref": "10261873721"
+    },
+    "E11": {
+      "zone": "E",
+      "population": 160,
+      "required_l": 21600.0,
+      "street_code": "sp-e11",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1130737992"
+    },
+    "E12": {
+      "zone": "E",
+      "population": 157,
+      "required_l": 21195.0,
+      "street_code": "sp-e12",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1130737973"
+    },
+    "E13": {
+      "zone": "E",
+      "population": 84,
+      "required_l": 11340.0,
+      "street_code": "sp-e13",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1120480074"
+    },
+    "E14": {
+      "zone": "E",
+      "population": 22,
+      "required_l": 2970.0,
+      "street_code": "sp-e14",
+      "street_name": "Unnamed lane",
+      "osm_ref": "5205026748"
+    },
+    "E15": {
+      "zone": "E",
+      "population": 272,
+      "required_l": 36720.0,
+      "street_code": "sp-e15",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1130737949"
+    },
+    "E16": {
+      "zone": "E",
+      "population": 20,
+      "required_l": 2700.0,
+      "street_code": "sp-e16",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1130738182"
+    },
+    "E17": {
+      "zone": "E",
+      "population": 22,
+      "required_l": 2970.0,
+      "street_code": "sp-e17",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1130738119"
+    },
+    "E18": {
+      "zone": "E",
+      "population": 23,
+      "required_l": 3105.0,
+      "street_code": "sp-e18",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1130738022"
+    },
+    "E19": {
+      "zone": "E",
+      "population": 27,
+      "required_l": 3645.0,
+      "street_code": "sp-e19",
+      "street_name": "Unnamed lane",
+      "osm_ref": "9622960642"
+    },
+    "C1": {
+      "zone": "C",
+      "population": 162,
+      "required_l": 21870.0,
+      "street_code": "sp-c1",
+      "street_name": "Lane near Maruti / Hanuman Temple",
+      "osm_ref": "1661810835"
+    },
+    "C2": {
+      "zone": "C",
+      "population": 300,
+      "required_l": 40500.0,
+      "street_code": "sp-c2",
+      "street_name": "Lane near Vani Memorial Skin Clinic",
+      "osm_ref": "1581230951"
+    },
+    "C3": {
+      "zone": "C",
+      "population": 366,
+      "required_l": 49410.0,
+      "street_code": "sp-c3",
+      "street_name": "Lane near Maruti / Hanuman Temple",
+      "osm_ref": "1120478504"
+    },
+    "C4": {
+      "zone": "C",
+      "population": 177,
+      "required_l": 23895.0,
+      "street_code": "sp-c4",
+      "street_name": "Lane near State Bank of India",
+      "osm_ref": "1581230930"
+    },
+    "C5": {
+      "zone": "C",
+      "population": 167,
+      "required_l": 22545.0,
+      "street_code": "sp-c5",
+      "street_name": "Lane near Indian Bank, Allahabad Bank",
+      "osm_ref": "1581230947"
+    },
+    "C6": {
+      "zone": "C",
+      "population": 135,
+      "required_l": 18225.0,
+      "street_code": "sp-c6",
+      "street_name": "Lane near Indian Bank, Allahabad Bank",
+      "osm_ref": "1581230936"
+    },
+    "C7": {
+      "zone": "C",
+      "population": 162,
+      "required_l": 21870.0,
+      "street_code": "sp-c7",
+      "street_name": "Lane near Indian Bank, Allahabad Bank",
+      "osm_ref": "1581230934"
+    },
+    "C8": {
+      "zone": "C",
+      "population": 310,
+      "required_l": 41850.0,
+      "street_code": "sp-c8",
+      "street_name": "Lane near Indian Bank, Allahabad Bank",
+      "osm_ref": "1130737998"
+    },
+    "C9": {
+      "zone": "C",
+      "population": 199,
+      "required_l": 26865.0,
+      "street_code": "sp-c9",
+      "street_name": "Lane near Indian Bank, Allahabad Bank",
+      "osm_ref": "1581230919"
+    },
+    "C10": {
+      "zone": "C",
+      "population": 138,
+      "required_l": 18630.0,
+      "street_code": "sp-c10",
+      "street_name": "Lane near Jain Temple",
+      "osm_ref": "1130738149"
+    },
+    "C11": {
+      "zone": "C",
+      "population": 215,
+      "required_l": 29025.0,
+      "street_code": "sp-c11",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "1130738178"
+    },
+    "G1": {
+      "zone": "G",
+      "population": 292,
+      "required_l": 39420.0,
+      "street_code": "sp-g1",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "9622953874"
+    },
+    "G2": {
+      "zone": "G",
+      "population": 95,
+      "required_l": 12825.0,
+      "street_code": "sp-g2",
+      "street_name": "Lane near Dharwad BRTS Terminal",
+      "osm_ref": "6017558978"
+    },
+    "G3": {
+      "zone": "G",
+      "population": 96,
+      "required_l": 12960.0,
+      "street_code": "sp-g3",
+      "street_name": "Lane near Dharwad BRTS Terminal",
+      "osm_ref": "669016015"
+    },
+    "G4": {
+      "zone": "G",
+      "population": 155,
+      "required_l": 20925.0,
+      "street_code": "sp-g4",
+      "street_name": "Subhas Road",
+      "osm_ref": "669016022"
+    },
+    "G5": {
+      "zone": "G",
+      "population": 40,
+      "required_l": 5400.0,
+      "street_code": "sp-g5",
+      "street_name": "Lane near Dharwad District Court",
+      "osm_ref": "669016013"
+    },
+    "G6": {
+      "zone": "G",
+      "population": 154,
+      "required_l": 20790.0,
+      "street_code": "sp-g6",
+      "street_name": "Lane near Chetana ENT Clinic",
+      "osm_ref": "9914329292"
+    },
+    "G7": {
+      "zone": "G",
+      "population": 136,
+      "required_l": 18360.0,
+      "street_code": "sp-g7",
+      "street_name": "Tikare Road",
+      "osm_ref": "3918759606"
+    },
+    "G8": {
+      "zone": "G",
+      "population": 69,
+      "required_l": 9315.0,
+      "street_code": "sp-g8",
+      "street_name": "Subhas Road",
+      "osm_ref": "1661810838"
+    },
+    "G9": {
+      "zone": "G",
+      "population": 76,
+      "required_l": 10260.0,
+      "street_code": "sp-g9",
+      "street_name": "Lane near City Bus Stand",
+      "osm_ref": "1661810883"
+    },
+    "G10": {
+      "zone": "G",
+      "population": 65,
+      "required_l": 8775.0,
+      "street_code": "sp-g10",
+      "street_name": "Subhas Road",
+      "osm_ref": "4867962258"
+    },
+    "G11": {
+      "zone": "G",
+      "population": 88,
+      "required_l": 11880.0,
+      "street_code": "sp-g11",
+      "street_name": "Lane near Dharwad Town Police Station",
+      "osm_ref": "9622953879"
+    },
+    "G12": {
+      "zone": "G",
+      "population": 59,
+      "required_l": 7965.0,
+      "street_code": "sp-g12",
+      "street_name": "Lane near City Bus Stand",
+      "osm_ref": "4867962162"
+    },
+    "G13": {
+      "zone": "G",
+      "population": 107,
+      "required_l": 14445.0,
+      "street_code": "sp-g13",
+      "street_name": "Lane near Government Maternity Hospital",
+      "osm_ref": "9037283020"
+    },
+    "G14": {
+      "zone": "G",
+      "population": 18,
+      "required_l": 2430.0,
+      "street_code": "sp-g14",
+      "street_name": "Lane near City Bus Stand",
+      "osm_ref": "9037280953"
+    },
+    "G15": {
+      "zone": "G",
+      "population": 43,
+      "required_l": 5805.0,
+      "street_code": "sp-g15",
+      "street_name": "Lane near Government Maternity Hospital",
+      "osm_ref": "9914329293"
+    },
+    "G16": {
+      "zone": "G",
+      "population": 151,
+      "required_l": 20385.0,
+      "street_code": "sp-g16",
+      "street_name": "Lane near City Bus Stand",
+      "osm_ref": "4867962137"
+    },
+    "B1": {
+      "zone": "B",
+      "population": 627,
+      "required_l": 84645.0,
+      "street_code": "sp-b1",
+      "street_name": "Pune Bangalore Road",
+      "osm_ref": "6017607039"
+    },
+    "B2": {
+      "zone": "B",
+      "population": 332,
+      "required_l": 44820.0,
+      "street_code": "sp-b2",
+      "street_name": "Lane near Civil Court",
+      "osm_ref": "4298525837"
+    },
+    "B3": {
+      "zone": "B",
+      "population": 123,
+      "required_l": 16605.0,
+      "street_code": "sp-b3",
+      "street_name": "Pune Bangalore Road",
+      "osm_ref": "6017558956"
+    },
+    "B4": {
+      "zone": "B",
+      "population": 37,
+      "required_l": 4995.0,
+      "street_code": "sp-b4",
+      "street_name": "Lane near Indian Post",
+      "osm_ref": "10119129102"
+    },
+    "B5": {
+      "zone": "B",
+      "population": 285,
+      "required_l": 38475.0,
+      "street_code": "sp-b5",
+      "street_name": "Pune Bangalore Road",
+      "osm_ref": "6017558911"
+    },
+    "B6": {
+      "zone": "B",
+      "population": 122,
+      "required_l": 16470.0,
+      "street_code": "sp-b6",
+      "street_name": "Lane near Maruti / Hanuman Temple",
+      "osm_ref": "4298525839"
+    },
+    "B7": {
+      "zone": "B",
+      "population": 64,
+      "required_l": 8640.0,
+      "street_code": "sp-b7",
+      "street_name": "Lane near Indian Post",
+      "osm_ref": "3587028451"
+    },
+    "B8": {
+      "zone": "B",
+      "population": 26,
+      "required_l": 3510.0,
+      "street_code": "sp-b8",
+      "street_name": "Lane near Vani Memorial Skin Clinic",
+      "osm_ref": "4298539565"
+    },
+    "B9": {
+      "zone": "B",
+      "population": 95,
+      "required_l": 12825.0,
+      "street_code": "sp-b9",
+      "street_name": "Lane near Basel Mission Boys School and Junior College",
+      "osm_ref": "4298539569"
+    },
+    "B10": {
+      "zone": "B",
+      "population": 40,
+      "required_l": 5400.0,
+      "street_code": "sp-b10",
+      "street_name": "Lane near Indian Post",
+      "osm_ref": "4298525847"
+    },
+    "B11": {
+      "zone": "B",
+      "population": 7,
+      "required_l": 945.0,
+      "street_code": "sp-b11",
+      "street_name": "Lane near Indian Post",
+      "osm_ref": "1125357624"
+    },
+    "B12": {
+      "zone": "B",
+      "population": 161,
+      "required_l": 21735.0,
+      "street_code": "sp-b12",
+      "street_name": "Pune Bangalore Road",
+      "osm_ref": "6017558926"
+    },
+    "B13": {
+      "zone": "B",
+      "population": 119,
+      "required_l": 16065.0,
+      "street_code": "sp-b13",
+      "street_name": "Saptapur Road",
+      "osm_ref": "3587028455"
+    },
+    "B14": {
+      "zone": "B",
+      "population": 23,
+      "required_l": 3105.0,
+      "street_code": "sp-b14",
+      "street_name": "Lane near Indian Post",
+      "osm_ref": "4298525840"
+    },
+    "B15": {
+      "zone": "B",
+      "population": 107,
+      "required_l": 14445.0,
+      "street_code": "sp-b15",
+      "street_name": "Lane near State Bank of India",
+      "osm_ref": "11099220434"
+    },
+    "B16": {
+      "zone": "B",
+      "population": 26,
+      "required_l": 3510.0,
+      "street_code": "sp-b16",
+      "street_name": "Saptapur Road",
+      "osm_ref": "669015982"
+    },
+    "F1": {
+      "zone": "F",
+      "population": 138,
+      "required_l": 18630.0,
+      "street_code": "sp-f1",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "4867962165"
+    },
+    "F2": {
+      "zone": "F",
+      "population": 79,
+      "required_l": 10665.0,
+      "street_code": "sp-f2",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "1130738013"
+    },
+    "F3": {
+      "zone": "F",
+      "population": 97,
+      "required_l": 13095.0,
+      "street_code": "sp-f3",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "1130737981"
+    },
+    "F4": {
+      "zone": "F",
+      "population": 78,
+      "required_l": 10530.0,
+      "street_code": "sp-f4",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "9622960632"
+    },
+    "F5": {
+      "zone": "F",
+      "population": 181,
+      "required_l": 24435.0,
+      "street_code": "sp-f5",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "11140056516"
+    },
+    "F6": {
+      "zone": "F",
+      "population": 136,
+      "required_l": 18360.0,
+      "street_code": "sp-f6",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "1130738142"
+    },
+    "F7": {
+      "zone": "F",
+      "population": 131,
+      "required_l": 17685.0,
+      "street_code": "sp-f7",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "1130738045"
+    },
+    "F8": {
+      "zone": "F",
+      "population": 38,
+      "required_l": 5130.0,
+      "street_code": "sp-f8",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "9622960635"
+    },
+    "F9": {
+      "zone": "F",
+      "population": 175,
+      "required_l": 23625.0,
+      "street_code": "sp-f9",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "1130738204"
+    },
+    "F10": {
+      "zone": "F",
+      "population": 261,
+      "required_l": 35235.0,
+      "street_code": "sp-f10",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "1120478396"
+    },
+    "F11": {
+      "zone": "F",
+      "population": 121,
+      "required_l": 16335.0,
+      "street_code": "sp-f11",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "1546221205"
+    },
+    "F12": {
+      "zone": "F",
+      "population": 35,
+      "required_l": 4725.0,
+      "street_code": "sp-f12",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "1546221094"
+    },
+    "F13": {
+      "zone": "F",
+      "population": 290,
+      "required_l": 39150.0,
+      "street_code": "sp-f13",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "1546221141"
+    },
+    "F14": {
+      "zone": "F",
+      "population": 24,
+      "required_l": 3240.0,
+      "street_code": "sp-f14",
+      "street_name": "Lane near Ashwini Speciality Clinic",
+      "osm_ref": "1546221148"
+    },
+    "F15": {
+      "zone": "F",
+      "population": 96,
+      "required_l": 12960.0,
+      "street_code": "sp-f15",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "1546221213"
+    },
+    "F16": {
+      "zone": "F",
+      "population": 186,
+      "required_l": 25110.0,
+      "street_code": "sp-f16",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1130738160"
+    },
+    "F17": {
+      "zone": "F",
+      "population": 24,
+      "required_l": 3240.0,
+      "street_code": "sp-f17",
+      "street_name": "Lane near Suprabha Eye Hospital",
+      "osm_ref": "1120481012"
+    },
+    "F18": {
+      "zone": "F",
+      "population": 40,
+      "required_l": 5400.0,
+      "street_code": "sp-f18",
+      "street_name": "Lane near Sinchana Multi-Speciality Clinic & Eye Care",
+      "osm_ref": "1546221130"
+    },
+    "F19": {
+      "zone": "F",
+      "population": 39,
+      "required_l": 5265.0,
+      "street_code": "sp-f19",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1130738192"
+    },
+    "F20": {
+      "zone": "F",
+      "population": 211,
+      "required_l": 28485.0,
+      "street_code": "sp-f20",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1546221147"
+    },
+    "F21": {
+      "zone": "F",
+      "population": 104,
+      "required_l": 14040.0,
+      "street_code": "sp-f21",
+      "street_name": "Unnamed lane",
+      "osm_ref": "9622960629"
+    },
+    "F22": {
+      "zone": "F",
+      "population": 36,
+      "required_l": 4860.0,
+      "street_code": "sp-f22",
+      "street_name": "Unnamed lane",
+      "osm_ref": "1546221220"
+    }
+  },
+  "valves": {
+    "V_H": {
+      "zone": "H",
+      "full_turns": 10,
+      "diameter_mm": 150,
+      "landmark": "Tikare Road, ~20 m from Gouri Skin Care Clinic",
+      "lonlat": [
+        75.011839,
+        15.458036
+      ]
+    },
+    "V_A": {
+      "zone": "A",
+      "full_turns": 10,
+      "diameter_mm": 150,
+      "landmark": "Lane ~220 m from Basel Mission Girls High School",
+      "lonlat": [
+        75.005671,
+        15.453337
+      ]
+    },
+    "V_D": {
+      "zone": "D",
+      "full_turns": 10,
+      "diameter_mm": 150,
+      "landmark": "Pune Bangalore Road, ~100 m from Jubilee Circle BRT Station",
+      "lonlat": [
+        75.0078,
+        15.458962
+      ]
+    },
+    "V_E": {
+      "zone": "E",
+      "full_turns": 12,
+      "diameter_mm": 200,
+      "landmark": "Lane ~120 m from State Bank of India",
+      "lonlat": [
+        75.011735,
+        15.45244
+      ]
+    },
+    "V_C": {
+      "zone": "C",
+      "full_turns": 12,
+      "diameter_mm": 200,
+      "landmark": "Lane ~40 m from Maruti / Hanuman Temple",
+      "lonlat": [
+        75.010089,
+        15.455612
+      ]
+    },
+    "V_G": {
+      "zone": "G",
+      "full_turns": 10,
+      "diameter_mm": 150,
+      "landmark": "Lane ~140 m from Ashwini Speciality Clinic",
+      "lonlat": [
+        75.010791,
+        15.456957
+      ]
+    },
+    "V_B": {
+      "zone": "B",
+      "full_turns": 12,
+      "diameter_mm": 200,
+      "landmark": "Pune Bangalore Road, ~50 m from Pralhad Chebbi Diabetes Hospital",
+      "lonlat": [
+        75.007279,
+        15.454836
+      ]
+    },
+    "V_F": {
+      "zone": "F",
+      "full_turns": 12,
+      "diameter_mm": 200,
+      "landmark": "Lane ~90 m from Ashwini Speciality Clinic",
+      "lonlat": [
+        75.011849,
+        15.456517
+      ]
+    }
+  },
+  "depot": {
+    "node": "S0",
+    "label": "Ward water-works office (assumed at ESR site)",
+    "lonlat": [
+      75.005671,
+      15.453337
+    ]
+  },
+  "trunk_links": [
+    "PT_T0_T1",
+    "PT_T0_T2",
+    "PT_T2_T3",
+    "PT_T1_T4",
+    "PT_T3_T5",
+    "PT_T4_T6",
+    "PT_T4_T7",
+    "PT_T6_T8",
+    "PT_T8_T9",
+    "PT_T9_T10",
+    "PT_T5_T11",
+    "PT_T11_T12",
+    "PT_T7_T13",
+    "PT_T10_T14",
+    "PT_T12_T15",
+    "PT_T14_T16",
+    "PT_T14_T17",
+    "PT_T17_T18",
+    "PT_T17_T19"
+  ],
+  "provenance": {
+    "elevation": {
+      "api": "https://api.opentopodata.org/v1/srtm30m",
+      "dataset": "SRTM GL1 (30 m)",
+      "retrieved": "2026-12-13T13:32:15+00:00",
+      "new_points": 0,
+      "attribution": "NASA SRTM via OpenTopoData",
+      "license": "public domain"
+    },
+    "population": {
+      "dataset": "WorldPop 2020 1 km aggregated, India (ind_ppp_2020_1km_Aggregated.tif)",
+      "cells": 4,
+      "retrieved": "2026-12-13T13:32:15+00:00",
+      "license": "CC BY 4.0",
+      "attribution": "WorldPop (www.worldpop.org), University of Southampton",
+      "url": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km/2020/IND/ind_ppp_2020_1km_Aggregated.tif"
+    },
+    "osm": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=75.005,15.452,75.015,15.461",
+      "retrieved": "2026-12-13T13:32:15+00:00",
+      "license": "ODbL 1.0",
+      "attribution": "\u00a9 OpenStreetMap contributors"
+    }
+  },
+  "source": {
+    "link": "SRC",
+    "capacity_lps": 98.6,
+    "window_min": [
+      300,
+      660
+    ],
+    "esr_head_m": 766.0,
+    "esr_ground_m": 748.0,
+    "esr_staging_m": 18.0,
+    "assumed": true
+  },
+  "summary": {
+    "junctions": 119,
+    "street_pipes_km": 13.02,
+    "boundary_streets_closed": 40,
+    "trunk_km": 2.35,
+    "population": 15468,
+    "worldpop_bbox_total": 15470,
+    "elevation_min_m": 711.0,
+    "elevation_max_m": 748.0,
+    "source_capacity_lps": 98.6
+  }
+}

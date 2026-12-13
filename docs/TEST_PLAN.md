@@ -1,12 +1,13 @@
 # Test plan and results
 
-All results below were **measured on 2026-12-13** on the synthetic demo ward (64 streets, 8 zones, 8 zone valves, 2 valvemen) on a macOS development machine. They are results on synthetic data, not field validation.
+All results below were **measured on 2026-12-13** on a macOS development machine. Two networks were used: the synthetic demo ward (64 streets, 8 zones, 8 zone valves, 2 valvemen), and the real-geometry network for Saptapur, Dharwad (119 streets on real OSM streets, SRTM terrain and WorldPop population, with inferred pipes; see [REAL_DATA.md](REAL_DATA.md)). They are simulation results, not field validation.
 
 ## How to run
 ```bash
-cd backend && .venv/bin/pytest -q                       # unit + API (34 tests, ~85 s)
+cd backend && .venv/bin/pytest -q                       # unit + API + real-data (41 tests, ~2 min)
 # browser flows: start the API (:8000) and `npx vite preview --port 4173`, then
-cd frontend && npx playwright test                       # 3 flows (~30 s)
+cd frontend && npx playwright test                       # 5 flows (~45 s)
+# or against the API serving the built SPA: npm run build && E2E_BASE_URL=http://127.0.0.1:8000 npx playwright test
 cd backend && PYTHONPATH=. .venv/bin/python scripts/noise_experiment.py
 cd backend && PYTHONPATH=. .venv/bin/python scripts/optimizer_comparison.py
 ```
@@ -25,11 +26,16 @@ cd backend && PYTHONPATH=. .venv/bin/python scripts/optimizer_comparison.py
 | Workflow | optimize → activate → valveman complete (idempotent replay) → inject → calibrate (model updated) → disruption → tanker approve |
 | Offline | e2e: SW-controlled reload in offline mode, 2 offline operations queued, auto-sync after reconnection, server state updated; stale-route op remapped after re-plan |
 | Resident | e2e: English 2-tap report, Hindi 1-tap duplicate (counted once) |
+| Real-location network | the build runs offline (socket connections blocked in the test) and is byte-for-byte deterministic; labelled `real-geometry-inferred-network` with OSM/SRTM/WorldPop provenance; every junction elevation equals the cached SRTM value; population sums to the WorldPop bbox total; 8 contiguous zones; unique `sp-` street codes; baseline inequitable and optimizer improves J_w by more than 0.15 and the worst zone by more than 20 points in under 60 s |
+| Real network API | both networks listed with data class; street-following pipe geometry and trunk flags; simulation cache separates networks; HGL profile path starts at the source and is monotone in distance; 404/401 on bad node / no token; resident page labelled; vm3 gets a route on the real network |
+| Console shell | e2e: `/` search → result → map pin; live report → unread notification → opens Resident reports; reports search, category filter, column sort, detail drawer, CSV download; schedules detail; audit search; help; sign out via account menu. Every console page checked at 390 px width with no horizontal overflow (2026-12-13) |
+| Real network UI | e2e: switch network, REAL STREETS badge, satellite on by default, terrain/HGL profile renders, elevation colour mode, Data tab provenance, selection persists across reload |
 
 ## Acceptance criteria
 | Criterion | Target | Measured | Status |
 |---|---|---|---|
 | Optimization time (demo ward) | < 60 s | 10.6–10.9 s for 160 EPANET simulations (heuristic); 14 s (BO) | ✅ |
+| Optimization time (Saptapur, Dharwad, 119 streets) | < 60 s | 10.2 s script / 11.4 s through the browser, 87 simulations, converged | ✅ |
 | Resident report visible on console | < 2 s | 36–55 ms (WebSocket, e2e, 3 runs) | ✅ |
 | Duplicate reports counted once | — | same device, street and day → `duplicate: true`, count unchanged | ✅ |
 | Valveman route usable offline | — | Playwright offline emulation, reload served by the SW | ✅ emulated; ⛔ not yet on a physical phone in airplane mode |
@@ -42,6 +48,12 @@ cd backend && PYTHONPATH=. .venv/bin/python scripts/optimizer_comparison.py
 |---|---|---|---|---|
 | Manual baseline (route order, 3 h each) | 0.737 | 59.1% | 13.7% (zone G) | 6 |
 | Heuristic optimized (160 sims) | 0.902 | 76.9% | 59.3% | 0 |
+
+## Equity results (Saptapur, Dharwad: real streets and terrain, inferred pipes)
+| Schedule | J_w | Mean S | Min zone S | Dry streets |
+|---|---|---|---|---|
+| Manual baseline (route order, 3 h each) | 0.683 | 57.5% | 24.1% (zone D) | 19 |
+| Heuristic optimized (87 sims, converged) | 0.936 | 87.8% | 62.9% | 2 |
 
 ## Optimizer comparison (equal budget, shared harness) — `docs/results/optimizer_comparison.md`
 | Method | F(x) mean ± sd | J_w | Mean S | Min zone S | Time |
@@ -71,4 +83,5 @@ No published benchmark network was reconstructed. The specification PDF that mig
 - Physical-device airplane mode, iOS Safari PWA install, low-end Android performance.
 - Native-speaker review of the Hindi, Kannada and Tamil strings.
 - Load testing (concurrent residents), PostgreSQL, multi-worker deployment.
-- The `.inp` upload endpoint with a real municipal network.
+- The `.inp` upload endpoint with a real municipal network. The Saptapur network's pipes are inferred, so it does not validate against a real utility network.
+- Basemap/3D-terrain tile loading is not covered by automated tests, which run without depending on third-party tile servers. It was checked manually with screenshots on 2026-12-13.

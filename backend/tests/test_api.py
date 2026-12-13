@@ -193,3 +193,35 @@ def test_bayesian_option_beats_baseline(client):
     assert j["status"] == "done", j["error"]
     assert j["result"]["metrics"]["jain_w"] > j["result"]["baseline_metrics"]["jain_w"]
     assert j["result"]["elapsed_s"] < 60
+
+
+def test_real_network_registered_with_provenance_and_profile(client):
+    H = _login(client)
+    nets = client.get("/api/networks", headers=H).json()
+    real = [n for n in nets if n["data_class"] == "real-geometry-inferred-network"]
+    assert len(real) == 1 and real[0]["synthetic"] is False
+    assert any(n["data_class"] == "synthetic" for n in nets)
+    rid = real[0]["id"]
+    st = client.get(f"/api/networks/{rid}/state", headers=H).json()
+    assert st["network"]["provenance"]["osm"]["license"].startswith("ODbL")
+    assert st["network"]["summary"]["junctions"] == len(st["nodes"])
+    assert any(len(p["coords"]) > 2 for p in st["pipes"])  # street-following geometry
+    assert any(p["trunk"] for p in st["pipes"])
+    # manual baselines of the two networks use the same valve ids/windows: results must differ
+    assert st["manual"]["metrics"] != client.get("/api/networks/1/state", headers=H).json()["manual"]["metrics"]
+    node = st["nodes"][0]["code"]
+    pr = client.get(f"/api/networks/{rid}/profile?node={node}&plan=manual", headers=H).json()
+    assert pr["path"][0]["id"] == st["depot"]["node"] and pr["path"][-1]["id"] == node
+    assert all(len(p["pressure_m"]) == len(pr["times_min"]) for p in pr["path"])
+    assert [p["dist_m"] for p in pr["path"]] == sorted(p["dist_m"] for p in pr["path"])
+    assert client.get(f"/api/networks/{rid}/profile?node=NOPE", headers=H).status_code == 404
+    assert client.get(f"/api/networks/{rid}/profile?node={node}").status_code == 401
+    # resident page of a real street is labelled
+    code = st["nodes"][0]["street_code"]
+    r = client.get(f"/api/r/{code}/today").json()
+    assert r["data_class"] == "real-geometry-inferred-network" and r["synthetic_network"] is False
+    # the real network has its own valvemen
+    vm = _login(client, "vm3", "3333")
+    me = client.post("/api/auth/login", json={"username": "vm3", "password": "3333"}).json()["valveman_id"]
+    route = client.get(f"/api/valveman/{me}/route", headers=vm).json()
+    assert route["steps"] and all(s["zone"] in "ABCDEFGH" for s in route["steps"])

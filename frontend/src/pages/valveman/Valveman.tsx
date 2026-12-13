@@ -18,7 +18,7 @@ export function ValvemanEntry() {
   const s = getSession()
   const nav = useNavigate()
   if (s?.role === 'valveman' && s.valveman_id) return <Navigate to={`/valveman/${s.valveman_id}`} replace />
-  return <Login role="valveman" hint="Demo: vm1 / 1111 or vm2 / 2222" onDone={(x) => nav(`/valveman/${x.valveman_id}`, { replace: true })} />
+  return <Login role="valveman" hint="Demo ward: vm1 / 1111 or vm2 / 2222 · Saptapur, Dharwad: vm3 / 3333 or vm4 / 4444" onDone={(x) => nav(`/valveman/${x.valveman_id}`, { replace: true })} />
 }
 
 type BIPEvent = Event & { prompt: () => Promise<void> }

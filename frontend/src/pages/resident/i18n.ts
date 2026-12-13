@@ -27,6 +27,7 @@ type Dict = {
   unknown: string
   tooMany: string
   demo: string
+  demoReal: string
   failed: string
   retry: string
 }
@@ -50,6 +51,7 @@ export const T: Record<Lang, Dict> = {
     unknown: 'This street code was not found. Please check the QR code or SMS link.',
     tooMany: 'Too many attempts. Please try again in a minute.',
     demo: 'Demo network — synthetic data',
+    demoReal: 'Demo on real streets — supply times are simulated, not official',
     failed: 'Could not send. Please try again.',
     retry: 'Try again',
   },
@@ -71,6 +73,7 @@ export const T: Record<Lang, Dict> = {
     unknown: 'यह गली कोड नहीं मिला। कृपया QR कोड या SMS लिंक जाँचें।',
     tooMany: 'बहुत अधिक प्रयास। कृपया एक मिनट बाद फिर कोशिश करें।',
     demo: 'डेमो नेटवर्क — कृत्रिम डेटा',
+    demoReal: 'असली गलियों पर डेमो — आपूर्ति समय अनुमानित हैं, आधिकारिक नहीं',
     failed: 'भेजा नहीं जा सका। कृपया फिर कोशिश करें।',
     retry: 'फिर कोशिश करें',
   },
@@ -92,6 +95,7 @@ export const T: Record<Lang, Dict> = {
     unknown: 'ಈ ಬೀದಿ ಕೋಡ್ ಸಿಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು QR ಕೋಡ್ ಅಥವಾ SMS ಲಿಂಕ್ ಪರಿಶೀಲಿಸಿ.',
     tooMany: 'ಹಲವು ಪ್ರಯತ್ನಗಳು. ದಯವಿಟ್ಟು ಒಂದು ನಿಮಿಷದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.',
     demo: 'ಡೆಮೊ ಜಾಲ — ಕೃತಕ ದತ್ತಾಂಶ',
+    demoReal: 'ನಿಜವಾದ ಬೀದಿಗಳ ಮೇಲೆ ಡೆಮೊ — ಪೂರೈಕೆ ಸಮಯಗಳು ಅನುಕರಿಸಿದವು, ಅಧಿಕೃತವಲ್ಲ',
     failed: 'ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     retry: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
   },
@@ -113,6 +117,7 @@ export const T: Record<Lang, Dict> = {
     unknown: 'இந்தத் தெரு குறியீடு கிடைக்கவில்லை. QR குறியீடு அல்லது SMS இணைப்பைச் சரிபார்க்கவும்.',
     tooMany: 'அதிக முயற்சிகள். ஒரு நிமிடம் கழித்து மீண்டும் முயலவும்.',
     demo: 'மாதிரி வலையமைப்பு — செயற்கைத் தரவு',
+    demoReal: 'உண்மையான தெருக்களில் மாதிரி — விநியோக நேரங்கள் உருவகப்படுத்தப்பட்டவை, அதிகாரப்பூர்வமானவை அல்ல',
     failed: 'அனுப்ப முடியவில்லை. மீண்டும் முயலவும்.',
     retry: 'மீண்டும் முயல்க',
   },
