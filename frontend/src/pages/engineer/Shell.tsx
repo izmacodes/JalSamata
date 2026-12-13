@@ -14,7 +14,7 @@ import type { NetworkRow, State } from './types'
 const NET_KEY = 'jalsamata.network'
 const NOTE_KEY = 'jalsamata.notifications'
 
-export const NAV = [
+const NAV = [
   { to: '/engineer', end: true, label: 'Overview', icon: LayoutDashboard, title: 'Network overview' },
   { to: '/engineer/reports', label: 'Resident reports', icon: MessageSquareWarning, title: 'Resident reports' },
   { to: '/engineer/schedules', label: 'Schedules', icon: CalendarClock, title: 'Schedules' },
@@ -93,11 +93,25 @@ export function Shell({ children, onLogout }: { children: ReactNode; onLogout: (
     let ws: WebSocket | null = null
     let retry: number | undefined
     let debounce: number | undefined
+    let alive = true
+    let delay = 2000
     const connect = () => {
-      if (getSession()?.role !== 'engineer') return
+      if (!alive || getSession()?.role !== 'engineer') return
       ws = new WebSocket(wsUrl('/ws/console'))
-      ws.onopen = () => setLive(true)
-      ws.onclose = () => { setLive(false); if (getSession()?.role === 'engineer') retry = window.setTimeout(connect, 3000) }
+      ws.onopen = () => { setLive(true); delay = 2000 }
+      ws.onclose = () => {
+        setLive(false)
+        if (!alive) return
+        // A rejected socket gives no status code, so check the token over HTTP: a 401 clears
+        // the session (-> login screen) and stops reconnecting. Otherwise back off up to 30 s.
+        api('/networks').then(() => {
+          if (alive && getSession()?.role === 'engineer') retry = window.setTimeout(connect, delay)
+          delay = Math.min(delay * 2, 30000)
+        }, () => {
+          if (alive && getSession()?.role === 'engineer') retry = window.setTimeout(connect, delay)
+          delay = Math.min(delay * 2, 30000)
+        })
+      }
       ws.onmessage = (ev) => {
         const m = JSON.parse(ev.data)
         if (m.type === 'ping' || m.type === 'job_progress') return
@@ -116,7 +130,7 @@ export function Shell({ children, onLogout }: { children: ReactNode; onLogout: (
       }
     }
     connect()
-    return () => { window.clearTimeout(retry); window.clearTimeout(debounce); if (ws) { ws.onclose = null; ws.close() } }
+    return () => { alive = false; window.clearTimeout(retry); window.clearTimeout(debounce); if (ws) { ws.onclose = null; ws.close() } }
   }, [notify, reloadState, loadNetworks])
 
   const ctx: EngineerCtx = { nid, networks, switchNetwork, state, stateError, reloadState, live, lastEvent, notify, focus, setFocus, username }
