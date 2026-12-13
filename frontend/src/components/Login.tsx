@@ -32,7 +32,7 @@ export function Login({ role, onDone, hint }: { role: 'engineer' | 'valveman'; o
 
   const big = role === 'valveman'
   const form = (
-    <form onSubmit={submit} noValidate className={big ? 'w-full max-w-sm' : 'w-full max-w-[360px]'}>
+    <form onSubmit={submit} noValidate className={big ? 'w-full max-w-sm' : 'w-full max-w-90'}>
       {big ? <Brand subtitle="Valveman route card" /> : <div className="lg:hidden"><Brand subtitle="Engineer console" /></div>}
       <h1 className={`mt-8 font-extrabold tracking-tight ${big ? 'text-3xl' : 'text-2xl'}`}>Sign in</h1>
       <p className="mt-1 text-sm text-ink-2">{big ? 'Use the ID and PIN from your supervisor.' : 'Water distribution control console.'}</p>
